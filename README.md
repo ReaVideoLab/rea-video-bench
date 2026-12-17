@@ -2,7 +2,7 @@
   <strong>English</strong>　 /　 <a href="README.zh-CN.md">简体中文</a>
 </p>
 
-<a href="https://reavideobench.org/"><img src="docs/assets/hero-en.jpg" width="100%" alt="ReaVideo Bench home page: how well can AI break down a video? On the right, GPT splits the train outfit video into 5 shots."></a>
+<a href="https://reavideobench.org/"><img src="docs/assets/hero-en.jpg" width="100%" alt="ReaVideo Bench home page: how well can AI break down a video? The overall board shows GPT and Gemini sharing first place."></a>
 
 **ReaVideo Bench** tests how well AI can take a finished video apart: where it cuts, how it was shot, who does what, and which sound lands on which frame.
 
@@ -12,15 +12,17 @@
 
 ## Overall leaderboard
 
-| Rank | Model | Score | Best on | Highest of the three in |
+| Rank | Model | Score | Best on | Steady lead in |
 | :---: | :--- | ---: | ---: | :--- |
-| 1 | GPT 6.3 Astra | **85.8** | 8 of 17 videos | Actions, production method, captions, beat sync |
-| 2 | Gemini 4 Neon | **85.2** | 6 of 17 videos | Cuts, camera moves, people, audio |
-| 3 | Opus 5.5 | **81.7** | 3 of 17 videos | Story structure |
+| 1= | GPT 6.3 Astra | **86.5** | 8 of 17 videos | Actions, people and props |
+| 1= | Gemini 4 Neon | **85.2** | 6 of 17 videos | Framing and camera moves |
+| 3 | Opus 5.5 | **81.9** | 3 of 17 videos | – |
 
-Out of 100, over 17 videos. The top two are too close to separate.
+Out of 100, over 17 videos. “Steady lead” means ahead of both others with a 95% interval that excludes 0. Elsewhere the highest score is only the highest average.
 
-> **Pilot, scored with v0.11**　One run per model and video. Scores measure agreement with a reference written by Claude Fable 5.2, which no human has reviewed.
+**GPT and Gemini share first place.** GPT is 1.30 points ahead, and the interval runs from −2.11 to 4.69. Without the actions dimension, Gemini would rank first.
+
+> **Pilot, scored with v0.12**　One run per model and video. An AI, Claude Fable 5.2, wrote the reference and no human has reviewed it. For scale, an answer that cuts every three seconds without watching scores 19.0.
 
 ## Leaderboards by category
 
@@ -30,11 +32,11 @@ The highest score in each row is bold.
 
 | Video type | Videos | GPT | Gemini | Opus |
 | :--- | ---: | ---: | ---: | ---: |
-| [Talking head, product and tutorial](https://reavideobench.org/#use/talk) | 5 | **88.7** | 83.7 | 81.5 |
-| [Beat edits, outfit changes and MVs](https://reavideobench.org/#use/beat) | 4 | 81.6 | **83.3** | 75.3 |
-| [Story ads and motion comics](https://reavideobench.org/#use/story) | 2 | **88.6** | 85.4 | 85.2 |
-| [Animation, 3D and explainers](https://reavideobench.org/#use/anim) | 4 | 85.7 | **87.8** | 84.3 |
-| [Action challenges and magic](https://reavideobench.org/#use/action) | 2 | 84.1 | **87.8** | 86.0 |
+| [Talking head, product and tutorial](https://reavideobench.org/#use/talk) | 5 | **89.2** | 83.7 | 81.5 |
+| [Beat edits, outfit changes and MVs](https://reavideobench.org/#use/beat) | 4 | 82.7 | **83.3** | 75.3 |
+| [Story ads and motion comics](https://reavideobench.org/#use/story) | 2 | **88.8** | 85.4 | 85.4 |
+| [Animation, 3D and explainers](https://reavideobench.org/#use/anim) | 4 | 86.1 | **87.8** | 84.3 |
+| [Action challenges and magic](https://reavideobench.org/#use/action) | 2 | 85.4 | **87.8** | 87.3 |
 
 Select a type to see each model's shot list. With only 2 to 5 videos per type, results describe this sample only.
 
@@ -42,28 +44,42 @@ Select a type to see each model's shot list. With only 2 to 5 videos per type, r
 
 | Skill | Weight | GPT | Gemini | Opus |
 | :--- | ---: | ---: | ---: | ---: |
-| Actions and steps | 15% | **87.1** | 74.9 | 70.8 |
+| Actions and steps | 15% | **88.2** | 74.9 | 70.8 |
 | Shots and cuts | 15% | 84.0 | **88.4** | 82.7 |
 | Framing and camera moves | 15% | 72.6 | **80.7** | 73.6 |
-| How it was made (live, AI, animated) | 15% | **97.0** | 94.9 | 94.0 |
+| Visual form (realistic, animated, graphic) | 15% | **97.0** | 94.9 | 94.0 |
 | Story structure | 10% | 87.3 | 88.5 | **88.8** |
-| People and props | 10% | 91.2 | **92.0** | 91.7 |
+| People and props | 10% | **96.3** | 92.0 | 93.7 |
 | Captions and text graphics | 8% | **95.7** | 91.6 | 89.8 |
 | Voice and music | 7% | 89.4 | **90.0** | 83.2 |
 | Beat sync | 5% | **58.6** | 53.8 | 49.3 |
 
 All three score below 60 on beat sync. Check the timing by ear before you cut.
 
+“Visual form” does not test whether a model can spot AI video. That is reported apart from the score, on the six videos whose makers explained how they were made:
+
+| What the maker says | GPT | Gemini | Opus |
+| :--- | :---: | :---: | :---: |
+| AI-generated, tagged by the creator | No call | Yes | 73% of the time |
+| AI-generated presenter shots | No call | 87% of the time | No call |
+| Live action with AI lip sync | No call | Wrong | No call |
+| 2D animation | Yes | Yes | No call |
+| Stop motion with real objects | Yes | Yes | Wrong |
+| Edit of film footage | No call | 85% of the time | No call |
+| **Recognized** | **2 / 6** | **5 / 6** | **1 / 6** |
+
+The prompt asks for “unknown” when the evidence is thin, so “no call” is not a mistake.
+
 <details>
 <summary><strong>By production method</strong></summary>
 
 | Production method | Videos | GPT | Gemini | Opus |
 | :--- | ---: | ---: | ---: | ---: |
-| Live action | 4 | 88.7 | **88.9** | 85.1 |
-| AI-generated | 4 | 80.7 | **82.9** | 76.6 |
-| Live action + AI | 3 | **88.8** | 81.3 | 79.7 |
-| Animation and rendering | 4 | 85.8 | **87.7** | 84.3 |
-| Re-edits | 2 | **86.5** | 82.8 | 83.6 |
+| Live action | 4 | **89.6** | 88.9 | 85.8 |
+| AI-generated | 4 | 81.6 | **82.9** | 76.7 |
+| Live action + AI | 3 | **89.3** | 81.3 | 79.9 |
+| Animation and rendering | 4 | 86.3 | **87.7** | 84.3 |
+| Re-edits | 2 | **87.0** | 82.8 | 83.6 |
 
 </details>
 
@@ -96,18 +112,20 @@ Select a GIF to hear the original sound and compare frames.
 
 | Difference in overall score | Points | 95% paired bootstrap interval |
 | :--- | ---: | ---: |
-| GPT − Gemini | +0.62 | [−2.98, 4.26] |
-| GPT − Opus | +4.14 | [1.64, 6.69] |
-| Gemini − Opus | +3.52 | [0.86, 6.36] |
+| GPT − Gemini | +1.30 | [−2.11, 4.69] |
+| GPT − Opus | +4.61 | [2.10, 7.24] |
+| Gemini − Opus | +3.31 | [0.65, 6.13] |
 
-- Intervals come from 1,000 paired resamples of the videos. We did not measure run-to-run variation. Changing any single weight by ±20% leaves the ranking unchanged.
+- Intervals come from 1,000 paired resamples of the videos. We did not measure run-to-run variation. Changing any single weight by ±20% leaves the order unchanged, but that does not make first place safe: dropping the actions dimension puts Gemini ahead.
 - 450 of 459 items were scored. Two videos have no text overlays, and the audio offset in one could not be verified.
 - GPT ran in Codex CLI, Gemini in Antigravity CLI and Opus in Claude Code, all at medium reasoning effort. The virtual-presenter video exceeded Antigravity's input limit, so Gemini received a re-encode with the same resolution, frame rate, duration and audio.
-- The reference draws on the models' own answers. Claude Fable 5.2, which writes the reference and structures the answers, shares a provider with Opus. Three repeated judgments differed by 0.3, 3.3 and 1.6 points.
+- The reference draws on the models' own answers, and one model, Claude Fable 5.2, both writes it and structures the answers. Part of the score may therefore reward sounding like Fable, which also shares a provider with Opus. No second referee has been tried.
+- Three answers were judged twice and their totals moved by 0.3, 1.6 and 3.3 points. Averaged over 17 videos that is about ±1 point between two models. The intervals include this noise, but not a bias of the referee.
+- These answers carry no facts table, so the judge transcribed every field, cuts and sounds included.
 
 </details>
 
-See the [v0.11 results](docs/results.md) (Chinese) for all numbers and the [manifest](manifests/eval.yaml) for video sources.
+See the [v0.12 results](docs/results.md) (Chinese) for all numbers and the [manifest](manifests/eval.yaml) for video sources.
 
 ## Test your own videos and models
 
@@ -120,7 +138,8 @@ python3 -m venv .venv
 You get a score table in `out/my-test/report.md`, next to the answers, the reference and the judgments. The command shows how many model calls it will make and asks before it starts.
 
 - **You need** FFmpeg and the command line tools of the models you use, signed in. The referee is Claude Fable 5.2 through Claude Code by default. It runs without permission prompts, so use a container for videos you do not trust.
-- **Other models.** Add a command to [`agents.yaml`](agents.yaml). If your model has no command line tool, save its answer to the [prompt](docs/prompts/baseline.md) and pass `--answer mymodel=answer.md`.
+- **Other models.** Add a command to [`agents.yaml`](agents.yaml). If your model has no command line tool, give it the [prompt](docs/prompts/baseline.md) followed by the [facts table format](docs/prompts/facts.md), save the answer and pass `--answer mymodel=answer.md`.
+- **Known origin.** If the creator has said how a video was made, pass it with `--evidence "..."` so the reference can use it.
 - **Cost.** Our test with a 15-second, 24-shot clip and three models took 27 minutes. The referee cost $15.44: $3.85 for the reference and $3.41 to $4.28 per judgment. Answers are billed separately by each provider.
 - **Continue or extend.** Run the same command again after a failure, or with another model. Finished steps are kept.
 - **What the scores mean.** They compare models on your videos only, not with the leaderboard above. Nobody has checked the AI-written reference, so read it before trusting a small gap.

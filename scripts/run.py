@@ -38,13 +38,13 @@ import facts  # noqa: E402
 from aggregate import aggregate  # noqa: E402
 from breakdown import errors  # noqa: E402
 from measure import measure, probe  # noqa: E402
-from scoring import WEIGHTS  # noqa: E402
+from scoring import VERSION, WEIGHTS  # noqa: E402
 
 PROMPTS = ROOT / "docs/prompts"
 RULES = {"docs/annotation.md": "annotation.md", "docs/eval.md": "eval.md", "docs/taxonomy.md": "taxonomy.md",
          "docs/prompts/judge.md": "judge.md", "schema/truth.schema.json": "truth.schema.json",
          "tests/fixtures/pilot.yaml": "example.yaml"}
-NAMES = {"edit": "Editing", "production": "Production", "narrative": "Story", "identity": "Subjects",
+NAMES = {"edit": "Editing", "production": "Visual form", "narrative": "Story", "identity": "Subjects",
          "visual": "Camera", "motion": "Actions", "packaging": "Graphics", "audio": "Audio", "sync": "AV sync"}
 CHECK = """import sys, yaml
 sys.path.insert(0, {scripts!r})
@@ -132,6 +132,14 @@ def call(agent: dict, prompt: str, folder: Path, timeout: int) -> tuple[str, dic
     return text, meta
 
 
+def contestant_prompt(info: dict) -> str:
+    """What every contestant receives: the task, the facts table and the input note."""
+    shape = "竖屏" if info["height"] > info["width"] else "横屏" if info["width"] > info["height"] else "方屏"
+    parts = [(PROMPTS / name).read_text(encoding="utf-8").strip() for name in ("baseline.md", "facts.md", "baseline_input.md")]
+    return fill("\n\n".join(parts), DURATION=f"{info['duration']:.2f}", FPS=f"{info['fps']:g}",
+                SHAPE=f"{shape} {info['width']}x{info['height']}", AUDIO="带音轨" if info["audio"] else "没有音轨")
+
+
 class Clip:
     """One video and its files, in the layout scripts/aggregate.py reads."""
 
@@ -191,13 +199,8 @@ class Clip:
         folder = self.args.work / f"{self.id}_{model}"
         folder.mkdir()
         shutil.copy(self.video, folder / "video.mp4")
-        v = self.info
-        shape = "竖屏" if v["height"] > v["width"] else "横屏" if v["width"] > v["height"] else "方屏"
-        prompt = (PROMPTS / "baseline.md").read_text(encoding="utf-8") + fill(
-            (PROMPTS / "baseline_input.md").read_text(encoding="utf-8"), DURATION=f"{v['duration']:.2f}",
-            FPS=f"{v['fps']:g}", SHAPE=f"{shape} {v['width']}x{v['height']}", AUDIO="带音轨" if v["audio"] else "没有音轨")
         say(self.id, model, "analyzing")
-        text, meta = call(self.agents[model], prompt, folder, self.args.timeout)
+        text, meta = call(self.agents[model], contestant_prompt(self.info), folder, self.args.timeout)
         (self.answers / f"{model}.md").write_text(text, encoding="utf-8")
         (self.answers / f"{model}.meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
         say(self.id, model, "answer", meta["status"], f"{meta['seconds']} s")
@@ -219,7 +222,7 @@ class Clip:
 
     def refer(self, task: str, folder: Path, **values) -> dict:
         prompt = fill((PROMPTS / task).read_text(encoding="utf-8"), DURATION=self.info["duration"],
-                      FPS=f"{self.info['fps']:g}", CHECK=f"{shlex.quote(sys.executable)} check.py", **values)
+                      FPS=f"{self.info['fps']:g}", CHECK=f"{shlex.quote(sys.executable)} check.py", SPEC=VERSION, **values)
         return call(self.referee, prompt, folder, self.args.referee_timeout)[1]
 
     def accept(self, made: Path, dest: Path, meta: dict, record: Path, prediction: bool):
@@ -253,7 +256,8 @@ class Clip:
         say(self.id, "writing the reference")
         meta = self.refer("truth_task.md", folder, ID=self.id, N=len(models),
                           ANSWERS="、".join(f"`answers/{x}.md`" for x in letters),
-                          DRAFTED_BY=", ".join([f"answer {x}" for x in letters] + self.tools))
+                          DRAFTED_BY=", ".join([f"answer {x}" for x in letters] + self.tools),
+                          EVIDENCE=self.args.evidence or "没有")
         meta["letters"] = dict(zip(letters, models))
         self.accept(folder / "truth.yaml", self.truth, meta, self.truth.with_suffix(".meta.json"), prediction=False)
         say(self.id, "reference ready", f"{meta['seconds']} s")
@@ -266,9 +270,11 @@ class Clip:
         shutil.copy(self.truth, folder / "truth.yaml")
         shutil.copy(self.answers / f"{model}.md", folder / "answer.md")
         say(self.id, model, "judging")
-        meta = self.refer("judge_task.md", folder)
+        table, problem = self.facts(model)
+        meta = self.refer("judge_task.md", folder, FACTS="valid, so the scorer reads it directly" if table
+                          else f"not usable ({problem}), so transcribe every field from the text")
+        meta["facts"] = problem or "used"
         made = folder / "pred.yaml"
-        table = self.facts(model)
         if table and made.exists():
             merged = facts.merge(table, read_yaml(made))
             made.write_text(yaml.safe_dump(merged, allow_unicode=True, sort_keys=False), encoding="utf-8")
@@ -277,13 +283,14 @@ class Clip:
             shutil.copy(folder / "extras.md", self.judged / f"{model}.extras.md")
         say(self.id, model, "judged", f"{meta['seconds']} s")
 
-    def facts(self, model: str):
-        """The optional ```json facts table of an answer (docs/prompts/facts.md) bypasses the judge."""
+    def facts(self, model: str) -> tuple[dict | None, str]:
+        """The ```json facts table of an answer (docs/prompts/facts.md), or why it cannot be used."""
         try:
             table = facts.extract((self.answers / f"{model}.md").read_text(encoding="utf-8"))
-        except ValueError:
-            return None
-        return None if facts.errors(table, self.info["duration"]) else table
+        except ValueError as exc:
+            return None, str(exc)
+        found = facts.errors(table, self.info["duration"])
+        return (None, found[0]) if found else (table, "")
 
     def keep(self, given: Path, dest: Path, used: bool):
         """Copy a file the user gave, unless scores already depend on a different one."""
@@ -358,6 +365,8 @@ def parse(argv=None):
     p.add_argument("--answer", action="append", default=[], metavar="NAME=FILE",
                    help="use an answer you already have (one video at a time)")
     p.add_argument("--truth", type=Path, help="use your own reference instead of the referee's (one video at a time)")
+    p.add_argument("--evidence", help="what the creator or publisher says about how the video was made, with a link "
+                   "(one video at a time)")
     p.add_argument("--referee", help="agent that writes the reference and judges")
     p.add_argument("--config", type=Path, default=ROOT / "agents.yaml")
     p.add_argument("--timeout", type=int, default=1800, help="seconds per answer")
@@ -380,8 +389,8 @@ def parse(argv=None):
         p.error("the same model is in --models and --answer")
     if any(not re.fullmatch(r"[\w-]+", m) for m in args.everyone):
         p.error("model names may contain letters, digits, - and _")
-    if len(args.videos) > 1 and (args.answer or args.truth):
-        p.error("--answer and --truth work with one video")
+    if len(args.videos) > 1 and (args.answer or args.truth or args.evidence):
+        p.error("--answer, --truth and --evidence work with one video")
     missing = [str(f) for f in [*args.videos, *args.answer.values(), *([args.truth] if args.truth else [])] if not f.is_file()]
     if missing:
         p.error(f"file not found: {', '.join(missing)}")

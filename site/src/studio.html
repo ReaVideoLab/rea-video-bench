@@ -474,11 +474,11 @@ const caseNotes={
  ai_motion_transfer_cat:['背景变化算一次切镜吗？','合成标答记录了 3 个切点，三家分别标出 6、5 和 18 个。画面发生变化时，对切镜的判断很不一致。','逐帧追踪猫爪和身体姿态。把动作延续、背景变化和镜头切换分成三列，避免把同一动作剪断。'],
  avatar_heygen:['讲到哪个词时，数字应该出现？','12 秒附近，三家的语音和文字偏移从 0 到 80 毫秒不等。此处是一个例子，全片另有多处同步事件。','先把每个数字对应到口播中的词，再核对图卡入场时间。最后按正常速度连看一遍。'],
  live_ai_dub_vlog:['画面边缘的动作容易漏吗？','22 秒附近，合成标答记录了手从右边短暂入画。三家分别写到了对镜说话、手入画和手部动作。','把主讲人的动作和画面边缘的动作分开记录。涉及遮挡转场时，额外检查入画和出画帧。'],
- code_render_esfp:['舞台突然亮起，算换镜吗？','合成标答把闪白记作灯光变化。GPT 和 Opus 在这里标了转场。Gemini 只标了片尾淡出，v0.11 不把它计作切点。','先判断场景和人物是否延续，再分开记录灯光、动画和剪辑。做复刻时，把闪白放在效果轨上试。'],
- cg3d_gear_sim:['齿轮之外还有哪些图层？','三家都识别了三维动画。首段的叠加层标注不同，制作方式一项相差 33.33 分。','分别列出三维主体和后期叠加内容。能看到叠加并不能确定具体制作软件，证据不足的地方留空。'],
+ code_render_esfp:['舞台突然亮起，算换镜吗？','合成标答把闪白记作灯光变化。GPT 和 Opus 在这里标了转场。Gemini 只标了片尾淡出，评分时不把它计作切点。','先判断场景和人物是否延续，再分开记录灯光、动画和剪辑。做复刻时，把闪白放在效果轨上试。'],
+ cg3d_gear_sim:['齿轮之外还有哪些图层？','三家都识别了三维动画。首段的叠加层标注不同，画面形式一项相差 33.33 分。','分别列出三维主体和后期叠加内容。能看到叠加并不能确定具体制作软件，证据不足的地方留空。'],
  anim2d_hair_love:['二维画面是怎样动起来的？','开场的画风判断一致，运动方式却被分成了连续运动和逐帧动画两种。','慢放观察手和发梢的位置变化。先记录画面停留多久、何时变化，再决定复刻时怎么安排关键帧。'],
  stop_motion_guacamole:['最后一秒是揭晓，还是继续讲解？','三家都找到了 8 个切点。结尾在转写中分别被归为揭晓、其他和信息展开。','给每段补一句“观众此刻知道了什么”。如果最后一镜才给出答案，写新脚本时把这个信息留到结尾。'],
- film_fan_edit_joker:['混剪的重音落在字幕还是换镜？','三家总分相差不到 1 分，视听同步却相差 33 分以上。只看总分很难看出这处区别。','把对白重音、文字出现和切镜分别标在时间线上。先确认声音究竟对应哪一个画面变化。'],
+ film_fan_edit_joker:['混剪的重音落在字幕还是换镜？','三家总分只差 1 分左右，视听同步却相差 33 分以上。只看总分很难看出这处区别。','把对白重音、文字出现和切镜分别标在时间线上。先确认声音究竟对应哪一个画面变化。'],
  still_motion_comic_tts:['漫画翻页要跟哪句话走？','三家都找到了 11 个切点。配音和画面是否对齐这一项，最高和最低相差 53 分以上。','先把每句台词绑定到对应画格，再决定推拉和换页的时间。留出读完字幕的时间。'],
  live_replay_cucumber:['到底切了几刀？','第一刀在 5.27 秒，第二刀在 5.43 秒，前后只隔 0.16 秒。三家都数出两刀，也都认出 8.03 秒以后是慢放回放。','动作太快就逐帧数，再听声音核对次数。遇到慢放，先确认是回放还是新动作，避免重复计数。'],
  live_hidden_cut_mirror:['人是怎么进镜子的？','镜中人在 8.90 秒伸手和主角相握，随后主角爬上台面钻进镜框。GPT 和 Gemini 都写了相握，Opus 只写到手臂伸到镜前。三家都没标出看得见的硬切，Gemini 推测 17.50 到 18.63 秒之间藏了拼接。','先按顺序列出谁在镜外、谁在镜内，再找人物消失和重新出现的时间。没有证据的拼接方式写成推测。']
@@ -534,11 +534,11 @@ function connectPreviews(){
 }
 const advice={
  edit:'剪辑得分接近。遇到闪白、调色或遮挡，回看前后两帧，再决定是否切开。',
- production:'先区分实拍、动画和合成，再逐层核对画面。仅凭成片往往无法确定具体制作软件。',
+ production:'这项只看画面是写实、动画还是图文，不考是不是 AI 生成。要判断来源，请找作者说明。',
  narrative:'三家均分只差 2 分。重写脚本时，先核对故事转折和结尾，再检查有没有加入原片未提及的因果关系。',
  identity:'三家均分都超过 90 分。遮挡、换装和多人交错时，仍需核对主体有没有被重复计数。',
  visual:'Gemini 的摄影均分最高。还原镜头时，用固定参照物区分相机运动和主体运动。',
- motion:'GPT 的动作均分比第二名高 12.21 分。可先用它列操作步骤，再逐帧核对短暂点击。',
+ motion:'GPT 的动作均分比第二名高 13.32 分。可先用它列操作步骤，再逐帧核对短暂点击。',
  packaging:'GPT 的包装均分最高。这项还考位置、样式和动画，分数不能当作逐字准确率。',
  audio:'三家声音均分都超过 83 分。识别出音乐和人声后，还需要单独核对它们与画面的时间关系。',
  sync:'三家均分都不到 60 分。可以让模型先列候选卡点，最终剪辑时请逐处回听原声。'
@@ -571,9 +571,9 @@ function selectDimension(k){
 }
 function guide(){
  report.innerHTML=`<div class="reporthead">
- <div><div class="headline"><h1>视频逆向能力评测</h1><span>首轮试评 · v0.11</span></div>
+ <div><div class="headline"><h1>视频逆向能力评测</h1><span>首轮试评 · v0.12</span></div>
  <p>${groups.length} 类视频 · ${videos.length} 条原片 · ${done} 份答卷 · 有效计分 ${valid} / ${possible}（${(100*valid/possible).toFixed(1)}%）</p></div>
- <div class="totals" aria-label="综合得分，满分 100 分">${summary.rank_base.map(m=>{
+ <div class="totals" aria-label="综合得分，满分 100 分">${summary.rank.map(m=>{
   const j=models.indexOf(m);
   return `<div><span>${dot(j)}${names[j+1]}</span><b>${f(overall[j].total)}</b><small> / 100</small></div>`
  }).join('')}</div></div>
@@ -609,7 +609,9 @@ function methodology(){
  <div class="two"><div><h3>分差有多可靠？</h3>
  <div class="scroll"><table><thead><tr><th>模型对比</th><th>差值</th><th>95% 区间</th></tr></thead><tbody>
  ${Object.entries(summary.pairs).map(([pair,[val,lo,hi]])=>`<tr><td>${pair.split('-').map(m=>short[models.indexOf(m)]).join(' − ')}</td><td>${val>0?'+':''}${f(val)}</td><td>[${f(lo)}, ${f(hi)}]</td></tr>`).join('')}
- </tbody></table></div><p>按视频配对重采样 1,000 次。GPT 和 Gemini 相差 0.62 分，区间跨过 0，现有样本不足以确定高下。区间只反映更换样本带来的波动。</p></div>
+ </tbody></table></div><p>按视频配对重采样 1,000 次。GPT 和 Gemini 的区间跨过 0，现有样本不足以确定高下。不算动作这一项，Gemini 会排到第一。</p>
+ <p>三份答卷让判官重判过，总分各差 0.3、1.6 和 3.3 分，摊到 ${videos.length} 条的均分上约为 ±1 分。这部分波动已经包含在区间里，裁判自身的偏好没有。</p>
+ <h3>多少分算低？</h3><p>空白答卷得 ${f(summary.baselines.blank.total)} 分。不看视频、每 3 秒切一刀、每镜都猜实拍中景，得 ${f(summary.baselines.every_3s.total)} 分，其中画面形式能猜到 ${f(summary.baselines.every_3s.production)} 分。</p></div>
  <div><h3>单片第一次数和平均用时</h3><div class="scroll"><table><thead><tr><th>模型</th><th>第一次数（含并列）</th><th>用时</th></tr></thead><tbody>
  ${models.map((m,j)=>`<tr><td>${names[j+1]}</td><td>${videos.filter(v=>v.scores[j].total===Math.max(...v.scores.map(s=>s.total))).length} / ${videos.length}</td><td>${summary.run[m].mean_seconds} 秒</td></tr>`).join('')}
  </tbody></table></div></div></div>
@@ -617,7 +619,7 @@ function methodology(){
  <p>每类只有 2–4 条样本，不能代表同类视频的普遍表现。</p>
  <h3>运行条件与局限</h3>
  <p>三个模型各拿到同一份提示词和带原声的匿名视频，推理强度均为 medium。GPT 通过 Codex CLI，Gemini 通过 Antigravity CLI，Opus 通过 Claude Code 运行。数字人发布会的原片超过接口限制，Gemini 使用了重编码版本。</p>
- <p>Claude Fable 5.2 合成标答并转写三份答卷，与 Opus 来自同一家厂商。尚无人工抽查或更换裁判的对照实验，也未测量重复运行的稳定性。</p></details>`
+ <p>Claude Fable 5.2 合成标答并转写三份答卷，与 Opus 来自同一家厂商。标答措辞可能偏向裁判自己的写法。尚无人工抽查或更换裁判的对照实验，也未测量重复运行的稳定性。</p></details>`
 }
 function range(v){const s=v.scores.map(r=>r.total);return Math.max(...s)-Math.min(...s)}
 const sequence=groups.flatMap(g=>videos.map((v,i)=>i).filter(i=>videos[i].group===g));
@@ -690,7 +692,7 @@ function heatmap(){
  <select id="heatGroup" aria-label="筛选视频类型"><option>全部类型 · ${videos.length}</option>${groups.map(g=>`<option>${g} · ${summary.group_n[g]}</option>`).join('')}</select></div>
  <div id="modes" role="group" aria-label="热力图显示内容"></div></div>
  <div class="heatInfo"><small id="explain"></small><small>— 未计分　·　点类型筛选，点分数看明细</small></div>
- <select class="mobileDims" aria-label="选择要显示的三个维度"><option>剪辑、制作、叙事</option><option>主体、摄影、动作</option><option>包装、声音、视听同步</option></select>
+ <select class="mobileDims" aria-label="选择要显示的三个维度"><option>剪辑、形式、叙事</option><option>主体、摄影、动作</option><option>包装、声音、视听同步</option></select>
  <div class="scroll"><table class="matrix" data-page="0" aria-label="逐片得分"></table></div>
  <div class="groupSummary" aria-live="polite" hidden></div>
  </section>`
@@ -757,7 +759,7 @@ function mountHeatmap(){
 // One plain sentence per dimension. The full definitions are in docs/eval.md, section 5.
 const rules={
  edit:'切点差在 5 帧以内才算对上，越准分越高，再看转场类型和变速。漏切、多切都扣分。',
- production:'逐段对比表现形式、动态方式和合成关系，按时长平均。标答里没有依据的项目不计分。',
+ production:'逐段对比表现形式、动态方式和合成关系，按时长平均。素材来源和是否 AI 生成不计入这项。',
  narrative:'一半看开场、铺垫、转折和结尾的时段对不对，一半看故事要点有没有漏写或多写。',
  identity:'看每个镜头里有谁、跨镜头认得对不对，再看外观和人物关系。漏写、多写都扣分。',
  visual:'逐镜对比景别、运镜、画风、调色、光线、构图和画面要点，再取平均。景别差一级得一半。',

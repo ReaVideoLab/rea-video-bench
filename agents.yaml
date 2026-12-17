@@ -10,8 +10,8 @@
 #
 # usd_per_call  optional, only used to show an estimate before a run starts.
 #
-# No command line tool for your model? Write its answer yourself with docs/prompts/baseline.md
-# and pass it as --answer name=path.md.
+# No command line tool for your model? Give it docs/prompts/baseline.md
+# followed by docs/prompts/facts.md, save the reply and pass it as --answer name=path.md.
 
 referee: fable   # writes the reference and transcribes the answers; it is not a contestant
 

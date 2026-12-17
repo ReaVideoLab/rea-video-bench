@@ -10,11 +10,12 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from replays import ROOT, MODELS, TITLES, COLORS, BG, WHITE, MUTED, read
+from aggregate import aggregate, summarize
 from scoring import WEIGHTS
 
 DIMS = dict(
     zip(
-        WEIGHTS, "剪辑 制作 叙事 主体 摄影 动作 包装 声音 视听同步".split(), strict=True
+        WEIGHTS, "剪辑 形式 叙事 主体 摄影 动作 包装 声音 视听同步".split(), strict=True
     )
 )
 TERMS = dict(
@@ -305,8 +306,7 @@ def evidence_frames(src, v, picks):
     return frames
 
 
-def dataset(run, out, *, public=False):
-    scores = json.loads((run / "scores/per_video.json").read_text())
+def dataset(run, out, scores, *, public=False):
     for v in read(ROOT / "manifests/eval.yaml")["videos"]:
         vid = v["id"]
         if not (run / "truth" / f"{vid}.yaml").exists():
@@ -361,6 +361,7 @@ def dataset(run, out, *, public=False):
                 k: len(truth[k])
                 for k in ("cuts", "shots", "events", "texts", "lines", "sync_events")
             },
+            making=[scores[vid + "/" + m]["diagnostics"].get("making", {}) for m in MODELS],
             runs=[
                 {k: scores[vid + "/" + m][k] for k in ("seconds", "failed", "status")}
                 for m in MODELS
@@ -417,16 +418,28 @@ def public_tracks(doc):
     )
 
 
-def export_public(run):
-    videos = list(dataset(run, None, public=True))
-    scores = json.loads((run / "scores/summary.json").read_text())
-    summary = {
-        k: scores[k]
-        for k in ("videos", "overall", "by_group", "group_n", "pairs", "rank_base")
+def summarized(result, videos):
+    """What the pages show next to the per-video results."""
+    keys = ("videos", "overall", "pairs", "gaps", "rank", "rank_changes", "baselines")
+    rows = {tuple(k.split("/")): r for k, r in result["per_video"].items()}
+    groups = {g: [v["id"] for v in videos if v["group"] == g] for g in GROUPS}
+    return {
+        **{k: result[k] for k in keys},
+        "by_group": {g: {m: summarize(rows, ids, m)["total"] for m in MODELS} for g, ids in groups.items()},
+        "group_n": {g: len(ids) for g, ids in groups.items()},
+        "diagnostics": {
+            m: {k: result["diagnostics"][m][k] for k in ("cuts_missed", "false_cuts_per_min")} for m in MODELS
+        },
+        "run": {
+            m: {"mean_seconds": round(sum(rows[v, m]["seconds"] for v in result["videos"]) / len(result["videos"]))}
+            for m in MODELS
+        },
     }
-    summary["run"] = {
-        m: {"mean_seconds": scores["run"][m]["mean_seconds"]} for m in MODELS
-    }
+
+
+def export_public(result, run):
+    videos = list(dataset(run, None, result["per_video"], public=True))
+    summary = summarized(result, videos)
     data = dict(
         publicView=True,
         videos=videos,
@@ -569,7 +582,7 @@ def reel(v, out, font):
                     "7",
                 ]
             else:
-                text(50, 65, "rea-video-bench    /    2026.12.15", 28, COLORS[1])
+                text(50, 65, "rea-video-bench", 28, COLORS[1])
                 text(50, 142, v["title"] + "   ·   九维成绩", 48)
                 for j in range(3):
                     text(
@@ -656,7 +669,7 @@ def reel(v, out, font):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--run", type=Path, default=ROOT / "out/run_2026-12-15")
+    p.add_argument("--run", type=Path, required=True)
     p.add_argument("--output", type=Path, default=ROOT / "local-replays")
     p.add_argument("--font", default="/System/Library/Fonts/STHeiti Medium.ttc")
     p.add_argument("--reels", action="store_true")
@@ -666,13 +679,14 @@ if __name__ == "__main__":
         help="Export only the public score and annotation data for Vercel",
     )
     args = p.parse_args()
+    result = aggregate(args.run)
     if args.public_data:
         if args.reels:
             p.error("--reels requires the offline viewer")
-        export_public(args.run)
+        export_public(result, args.run)
         raise SystemExit
     args.output.mkdir(exist_ok=True, parents=True)
-    videos = list(dataset(args.run, args.output))
+    videos = list(dataset(args.run, args.output, result["per_video"]))
     if args.reels:
         for item in videos:
             reel(item, args.output, args.font)
@@ -680,10 +694,7 @@ if __name__ == "__main__":
         name = item["id"] + ".mp4"
         item["review"] = (args.output / "reviews" / name).is_file()
         item["action"] = (args.output / name).is_file()
-    summary = json.loads((args.run / "scores/summary.json").read_text())
-    assert summary["group_n"] == {
-        g: sum(v["group"] == g for v in videos) for g in GROUPS
-    }
+    summary = summarized(result, videos)
     template = (ROOT / "site/src/studio.html").read_text()
     data = json.dumps(
         dict(videos=videos, dims=DIMS, weights=WEIGHTS, models=MODELS, summary=summary),

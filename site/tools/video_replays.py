@@ -312,7 +312,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--video", choices=TITLES)
     parser.add_argument("--output", type=Path, default=ROOT / "local-replays")
-    parser.add_argument("--run", type=Path, default=ROOT / "out/run_2026-12-15")
+    parser.add_argument("--run", type=Path, required=True)
     parser.add_argument("--font")
     options = parser.parse_args()
     options.output.mkdir(exist_ok=True, parents=True)

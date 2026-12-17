@@ -22,7 +22,7 @@
 
 - shots 按时间排列，从 1 编号。制作方式变化或中途静帧可另分段，不自动增加 cuts。硬切用单点，叠化、遮挡等转场可用区间。speed 标慢放、快放、延时、倒放。
 - narrative.segments 标段落作用 hook、context、turn、info、payoff、cta、other。非叙事片可空。points 写主题和因果，每条一个事实。
-- cast 标 person、animal、product、prop、scene。同一实体跨镜沿用 id。场景只作背景记录，空间事实写入镜头 points。relations 记录有向关系，主客体引用非场景 id。
+- cast 标 person、animal、product、prop、scene。同一实体跨镜沿用 id。场景只作背景记录，空间事实写入镜头 points。relations 记录有向关系，主客体引用非场景 id。部件或切开后的几段可以单列，用 part_of 指向所属主体，打分时并回整体。拟人的动物记 animal。
 - events 记录动作区间、主体、动作名和可选目标、方向、起始与结束状态。环境变化用 @scene，相机事件用 @camera。after 引用更早开始的事件，允许动作交叠。
 - shot_size 从 ELS 大远景到 ECU 大特写。camera 可多选，区分推轨 push 和光学变焦 zoom。style.composition 记录主体布局，区别于 production.composition 的图层关系。光线按软硬、冷暖顺序写。用 points 补充空间、材质、景深等可核实事实。
 

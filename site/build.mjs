@@ -9,7 +9,8 @@ import assert from 'node:assert/strict';
 process.chdir(fileURLToPath(new URL('..', import.meta.url)));
 const read = path => readFile(path, 'utf8');
 const cinema = await read('site/src/cinema.js');
-const board = await read('site/src/board.js');
+const picks = await read('site/src/picks.js');
+const board = (await read('site/src/board.js')).replace('/*PICKS*/null', () => '(' + picks + ')');
 const homeScript = (await read('site/src/home.js')).replace('/*BOARD*/null', () => '(' + board + ')');
 const template = (await read('site/src/studio.html')).replace('/*CINEMA*/null', () =>
   '(' + cinema + ')(/*SCENES*/{})').replace('/*HOME*/null', () => '(' + homeScript + ')(/*SHEETS*/{})');

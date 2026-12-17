@@ -229,6 +229,41 @@ class Version011(unittest.TestCase):
         self.p["cuts"].append({"t": 1.04, "type": "hard"})
         self.assertLess(score(self.g, self.p)["edit"], 100)
 
+    def split(self, **extra):
+        """The prediction also lists the cat's tail, which the truth does not."""
+        self.p["cast"].append({"id": "tail", "kind": "animal", "shots": [2], "points": [], **extra})
+        self.assertEqual(errors(self.p, 4, prediction=True), [])
+        return score(self.g, self.p)["identity"]
+
+    def test_finer_parts_cost_nothing(self):
+        self.assertEqual(self.split(part_of="cat"), 100)
+        self.p["events"][1] = {**self.p["events"][1], "target": "tail"}
+        self.g["events"][1] = {**self.g["events"][1], "target": "cat"}
+        self.assertEqual(score(self.g, self.p)["motion"], 100)
+
+    def test_extra_subjects_cost_unless_verified(self):
+        self.assertLess(self.split(), 100)
+        self.p["cast"].pop()
+        self.assertEqual(self.split(unlisted=True), 100)
+
+    def test_part_of_must_lead_to_a_whole(self):
+        self.p["cast"][0]["part_of"] = "nobody"
+        self.assertTrue(errors(self.p, 4, prediction=True))
+        self.p["cast"][0]["part_of"] = self.p["cast"][0]["id"]
+        self.assertTrue(errors(self.p, 4, prediction=True))
+
+    def test_making_tells_wrong_from_undecided(self):
+        self.assertEqual(diagnose(self.g, self.p)["making"]["generation"]["right"], 100)
+        for said, kind in (("unknown", "open"), ("ai_video", "wrong")):
+            self.p["shots"][0]["production"]["generation"] = said
+            self.assertEqual(diagnose(self.g, self.p)["making"]["generation"][kind], 100)
+
+    def test_blind_answers_are_valid_and_low(self):
+        import baselines
+        for name, p in baselines.answers(4).items():
+            self.assertEqual(errors({"spec": "0.12", **p}, 4, prediction=True), [], name)
+            self.assertLess(score(self.g, p)["total"], 40)
+
     def test_self_diagnosis(self):
         result = diagnose(self.g, self.p)
         self.assertEqual((result["cuts_missed"], result["false_cuts_per_min"]), (0, 0))

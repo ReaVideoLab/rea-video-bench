@@ -66,6 +66,14 @@ def errors(d, duration=None, fps=None, prediction=False):
     for x in d["cast"]:
         if max(x["shots"]) > len(d["shots"]) or x["id"].startswith("@"):
             issues.append("invalid cast reference")
+    parts = {x["id"]: x["part_of"] for x in d["cast"] if "part_of" in x}
+    for start in parts:
+        seen, at = set(), start
+        while at in parts and at not in seen:
+            seen.add(at)
+            at = parts[at]
+        if at in seen or at not in actors:
+            issues.append(f"invalid part_of for {start}")
     events = {x["id"]: x for x in d["events"]}
     if len(events) != len(d["events"]):
         issues.append("duplicate event id")

@@ -7,7 +7,7 @@
 .level{display:inline-block;font:600 12px/1 var(--mono);color:#0d1309;background:var(--blue);padding:5px 8px;border-radius:5px;vertical-align:middle;margin-right:10px}
 .blockHead>div>h2{display:inline-block;vertical-align:middle}
 .podium{background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(10px);border:1px solid #3a414b;border-radius:18px;padding:22px 24px 18px;box-shadow:0 24px 70px #0008}
-.podiumHead{display:flex;align-items:center;flex-wrap:wrap;row-gap:4px}.podiumHead h2{font-size:20px}.podiumHead small{margin-left:auto}
+.podiumHead{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}.podiumHead h2{font-size:20px}.podiumHead small{margin-left:auto}
 .podium ol{list-style:none;margin:12px 0 14px;padding:0}
 .podium li{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:6px 8px;padding:14px 0;border-bottom:1px solid var(--line)}
 .podium .rank{font:700 30px/1 var(--mono);color:var(--muted)}.podium .first .rank{color:var(--blue)}
@@ -70,3 +70,20 @@ a.boardRow:hover,a.boardRow:focus-visible{background:var(--well);color:var(--ink
 }
 @media(hover:none){.strip .hold{opacity:1}}
 @media(prefers-reduced-motion:reduce){.hero::after,.track{animation:none}.strip{overflow-x:auto}.track>div[aria-hidden],.strip .hold{display:none}.strip a:hover img{transform:none}}
+
+/* Trust facts under the overall ranking, and the job-to-model table */
+.trust{display:grid;gap:6px;margin:12px 0;padding:12px 0;border-block:1px solid var(--line);font-size:13px}
+.trust div{display:flex;justify-content:space-between;gap:14px}.trust dt{color:var(--muted)}.trust dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.podium .trust+p{font-size:13px;line-height:1.7;color:var(--muted)}
+#picks{scroll-margin-top:90px}
+.picks{border:1px solid var(--line);border-radius:14px;background:var(--paper);overflow:hidden}
+.job{display:grid;grid-template-columns:minmax(0,1fr) 170px minmax(0,1.5fr);gap:4px 20px;align-items:center;padding:13px 20px;border-top:1px solid var(--line)}
+.job:first-child{border-top:0}.jobHead{font-size:13px;color:var(--muted);padding-block:10px}
+.job>b{font-size:16px;font-weight:600}.try{font-size:16px;font-weight:650}
+.why{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;align-items:center}.why em{font-style:normal;justify-self:start}
+.why small{font-size:13px;line-height:1.6;color:var(--muted);font-variant-numeric:tabular-nums}
+.making{margin-top:14px}.making .ladder td:first-child{width:40%}
+@media(max-width:720px){.jobHead{display:none}.jobHead+.job{border-top:0}
+ .job{grid-template-columns:minmax(0,1fr) auto;padding:14px}.job>b{font-size:15px}.try{font-size:15px;text-align:right}
+ .why{grid-column:1/-1;grid-template-columns:auto minmax(0,1fr);gap:10px}.why small{font-size:12px}#picks{scroll-margin-top:100px}}
+#home .picks+.note{margin-bottom:clamp(28px,3vw,44px)}

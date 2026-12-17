@@ -82,6 +82,27 @@ class Flow(unittest.TestCase):
         self.assertEqual(self.go("--answer", f"mine={mine}"), 1)
         self.assertIn("already used for scoring", self.log.getvalue())
 
+    def test_facts_table_reaches_the_score(self):
+        pred = yaml.safe_load((FIXTURES / "prediction.yaml").read_text(encoding="utf-8"))
+        table = {k: pred[k] for k in ("cuts", "speed", "texts", "sfx", "music", "sync_events")}
+        table["texts"] = [{k: v for k, v in x.items() if k not in ("style", "animation")} for x in table["texts"]]
+        table |= {"cuts": [{"t": 3.0, "type": "hard"}], "duration": 4, "segments": [{"t": [0, 4], "generation": "unknown"}]}
+        answer = self.dir / "answer.md"
+        answer.write_text("two shots\n```json\n" + json.dumps(table) + "\n```\n")
+        self.assertEqual(self.go("--answer", f"good={answer}"), 0, self.log.getvalue())
+        judged = self.out / "judged/my_clip"
+        made = yaml.safe_load((judged / "good.pred.yaml").read_text())
+        self.assertEqual(made["cuts"], table["cuts"])
+        self.assertEqual(made["texts"], pred["texts"])  # the judge still words the style
+        self.assertEqual(json.loads((judged / "good.judge.meta.json").read_text())["facts"], "used")
+        table["segments"] = []
+        answer.write_text("```json\n" + json.dumps(table) + "\n```")
+        self.out = self.dir / "second"
+        self.assertEqual(self.go("--answer", f"bad={answer}"), 0, self.log.getvalue())
+        judged = self.out / "judged/my_clip"
+        self.assertEqual(yaml.safe_load((judged / "bad.pred.yaml").read_text())["cuts"], pred["cuts"])
+        self.assertIn("segments", json.loads((judged / "bad.judge.meta.json").read_text())["facts"])
+
     def test_failed_answer_stops_before_the_referee(self):
         self.assertEqual(self.go("--models", "one,broken"), 1)
         self.assertIn("quota exceeded", self.log.getvalue())
@@ -121,9 +142,15 @@ class Flow(unittest.TestCase):
 
 
 class Prompts(unittest.TestCase):
+    def test_contestants_are_asked_for_the_facts_table(self):
+        text = run.contestant_prompt({"width": 180, "height": 320, "duration": 4, "fps": 30, "audio": True})
+        order = [text.index(x) for x in ("逐镜拆解", "# 结构化事实表", "video.mp4（4.00 秒，30 fps，竖屏 180x320，带音轨）")]
+        self.assertEqual(order, sorted(order))
+        self.assertNotRegex(text, r"\{[A-Z_]+\}")
+
     def test_every_placeholder_is_filled(self):
-        known = {"baseline_input.md": "DURATION FPS SHAPE AUDIO", "judge_task.md": "DURATION FPS CHECK",
-                 "truth_task.md": "DURATION FPS CHECK ID N ANSWERS DRAFTED_BY"}
+        known = {"baseline_input.md": "DURATION FPS SHAPE AUDIO", "judge_task.md": "DURATION FPS CHECK SPEC FACTS",
+                 "truth_task.md": "DURATION FPS CHECK ID N ANSWERS DRAFTED_BY SPEC EVIDENCE"}
         for name, keys in known.items():
             text = run.fill((run.PROMPTS / name).read_text(encoding="utf-8"), **dict.fromkeys(keys.split(), "x"))
             self.assertNotRegex(text, r"\{[A-Z_]+\}")

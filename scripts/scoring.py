@@ -1,4 +1,4 @@
-"""v0.11 scorer for canonical labels. No online judge.
+"""v0.12 scorer for canonical labels. No online judge.
 
 score() gives the nine weighted dimensions. diagnose() gives the separate counts and errors
 that explain them and never enters the total.
@@ -12,7 +12,7 @@ from collections import Counter
 from itertools import combinations
 from statistics import mean
 
-VERSION = "0.11"
+VERSION = "0.12"
 WEIGHTS = dict(
     edit=15, production=15, narrative=10, identity=10, visual=15, motion=15, packaging=8, audio=7, sync=5
 )
@@ -155,7 +155,40 @@ def edit(g, p):
         # A one-shot clip: each invented cut costs more, but one mistake is not a zero.
         timing, kind = 1 / (1 + len(b)), None
     speed = f1(g["speed"], p["speed"], lambda x, y: (x["type"] == y["type"]) * iou(x["t"], y["t"]))
-    return blend([timing, kind, speed], [50, 20, 15])
+    return blend([timing, kind, speed], [10, 4, 3])  # relative weights; blend() normalizes them
+
+
+def whole_subjects(d):
+    """Fold subjects listed as a part of another one (part_of) into that subject.
+
+    Listing the three pieces of a cut cucumber or only the cucumber then scores the same.
+    Verified subjects the truth does not list (unlisted) leave the cast, so they cost nothing.
+    """
+    cast = {x["id"]: x for x in d["cast"]}
+
+    def root(i):
+        while i in cast and "part_of" in cast[i]:
+            i = cast[i]["part_of"]
+        return i
+
+    wholes = {i: {**x, "shots": set(x["shots"]), "points": list(x["points"])} for i, x in cast.items()
+              if "part_of" not in x and not x.get("unlisted")}
+    for i, x in cast.items():
+        whole = wholes.get(root(i))
+        if "part_of" in x and whole:
+            whole["shots"] |= set(x["shots"])
+            whole["points"] += [t for t in x["points"] if t not in whole["points"]]
+
+    def rename(x):
+        return {**x, **{k: root(x[k]) for k in ("subject", "target") if k in x}}
+
+    relations = [rename(x) for x in d["relations"]]
+    return {
+        **d,
+        "cast": [{**x, "shots": sorted(x["shots"])} for x in wholes.values()],
+        "events": [rename(x) for x in d["events"]],
+        "relations": [x for x in relations if x["subject"] != x["target"]],
+    }
 
 
 def identity(g, p, aligned):
@@ -330,6 +363,30 @@ def production_over_time(g, p, keys=VISIBLE):
     return blend(methods, durations)
 
 
+def making(g, p):
+    """How the clip was made, on the axes the creator or publisher has documented.
+
+    Percent of the documented time the answer got right, got wrong or left open.
+    """
+    out = {}
+    for axis in TECH:
+        seconds = dict(right=0.0, wrong=0.0, open=0.0)
+        for x in g["shots"]:
+            if axis not in x["production"].get("evidence", {}) or x["production"][axis] == "unknown":
+                continue
+            for y in p["shots"]:
+                t, said = overlap(x["t"], y["t"]), y["production"][axis]
+                # "Third-party footage" is true of a film clip, just not specific.
+                vague = said == "unknown" or (x["production"][axis], said) == ("film", "third_party")
+                right = 0 if vague else same(x["production"][axis], said)
+                seconds["right"] += t * right
+                seconds["open" if vague else "wrong"] += t * (1 - right)
+        whole = sum(seconds.values())
+        if whole:
+            out[axis] = {k: round(100 * v / whole, 1) for k, v in seconds.items()}
+    return out
+
+
 def contested_rules(g):
     fps = g["fps"]
     return dict(
@@ -357,8 +414,13 @@ def drop_contested(g, p):
     return p
 
 
+def comparable(g, p):
+    """Both sides after the rules that decide what counts. Use this before identity()."""
+    return whole_subjects(g), whole_subjects(drop_contested(g, p))
+
+
 def score(g, p):
-    p = drop_contested(g, p)
+    g, p = comparable(g, p)
     a = g["shots"]
     aligned = align_shots(g, p)
     actors, mapping = identity(g, p, aligned)
@@ -389,7 +451,7 @@ def score(g, p):
 
 def diagnose(g, p):
     """Counts and errors reported next to the scores. None of these change the total."""
-    p = drop_contested(g, p)
+    g, p = comparable(g, p)
     fps, duration = g["fps"], g["shots"][-1]["t"][1]
     a, b = between_shots(g, fps, duration), between_shots(p, fps, duration)
     cut_pairs = match(a, b, lambda x, y: float(cut_distance(x, y, fps) <= 5 + 1e-8))
@@ -414,6 +476,7 @@ def diagnose(g, p):
         false_cuts_per_min=round(60 * (len(b) - len(cut_pairs)) / duration, 2),
         production_tech=production_over_time(g, p, TECH),
         production_tech_coverage=evidenced / duration,
+        making=making(g, p),
         # What was done by whom, ignoring when. Localization is the IoU of the timed pairs.
         motion_recognition=f1(
             [(x["subject"], x["action"]) for x in events],

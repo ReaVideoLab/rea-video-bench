@@ -11,7 +11,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
-from scoring import align_shots, identity, iou, motion_pairs  # noqa: E402
+from aggregate import aggregate  # noqa: E402
+from scoring import align_shots, comparable, identity, iou, motion_pairs  # noqa: E402
 
 MODELS = ("gpt", "gemini", "opus")
 NAMES = ("合成标答", "GPT 6.3 Astra", "Gemini 4 Neon", "Opus 5.5")
@@ -48,9 +49,10 @@ def highlights(gold, predictions):
     """Pick the most divergent matched example in each third of the event list."""
     matched = []
     for pred in predictions:
-        _, mapping = identity(gold, pred, align_shots(gold, pred))
+        whole, pred = comparable(gold, pred)
+        _, mapping = identity(whole, pred, align_shots(whole, pred))
         matched.append(
-            {i: pred["events"][j]["t"] for i, j, _ in motion_pairs(gold, pred, mapping)}
+            {i: pred["events"][j]["t"] for i, j, _ in motion_pairs(whole, pred, mapping)}
         )
     events = sorted(enumerate(gold["events"]), key=lambda pair: pair[1]["t"][0])
     groups = [[] for _ in range(3)]
@@ -88,7 +90,6 @@ def panel(title, part, action, spans, docs, duration, scores):
         draw.text((x, y), value, font=face, fill=color, anchor="rm" if right else "lm")
 
     label(40, 43, "rea-video-bench", 29, COLORS[1])
-    label(920, 43, "2026.12.15    /    PILOT", 22, MUTED, True)
     label(40, 113, title, 49, limit=590)
     label(
         920,
@@ -189,7 +190,7 @@ def render(video, run, scores, output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run", type=Path, default=ROOT / "out/run_2026-12-15")
+    parser.add_argument("--run", type=Path, required=True)
     parser.add_argument("--output", type=Path)
     parser.add_argument(
         "--font", help="Chinese TTF/OTF file (defaults to macOS system fonts)"
@@ -209,7 +210,7 @@ if __name__ == "__main__":
             ROOT / "docs/assets" / ("replays-en" if args.lang == "en" else "replays")
         )
     args.output.mkdir(parents=True, exist_ok=True)
-    scores = json.loads((args.run / "scores/per_video.json").read_text())
+    scores = aggregate(args.run)["per_video"]
     for video in read(ROOT / "manifests/eval.yaml")["videos"]:
         if not (args.run / "truth" / f"{video['id']}.yaml").exists():
             continue  # not part of this run

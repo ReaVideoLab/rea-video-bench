@@ -46,7 +46,7 @@ def doc(record):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--run", type=Path, default=ROOT / "out/run_2026-12-15-v0.11")
+    p.add_argument("--run", type=Path, required=True)
     args = p.parse_args()
     data = {}
     for v in read(ROOT / "manifests/eval.yaml")["videos"]:

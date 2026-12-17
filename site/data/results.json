@@ -15,6 +15,11 @@
     "lines": 32,
     "sync_events": 11
    },
+   "making": [
+    {},
+    {},
+    {}
+   ],
    "runs": [
     {
      "seconds": 772,
@@ -41,13 +46,13 @@
      "edit": 97.5,
      "production": 99.97,
      "narrative": 91.43,
-     "identity": 98.17,
+     "identity": 98.78,
      "visual": 71.51,
-     "motion": 86.46,
+     "motion": 92.33,
      "packaging": 96.21,
      "audio": 94.54,
      "sync": 86.86,
-     "total": 90.93
+     "total": 91.88
     },
     {
      "edit": 98.73,
@@ -78,9 +83,9 @@
     "edit": 11.26,
     "production": 2.56,
     "narrative": 2.97,
-    "identity": 0.91,
+    "identity": 1.51,
     "visual": 20.98,
-    "motion": 22.94,
+    "motion": 25.22,
     "packaging": 9.45,
     "audio": 49.05,
     "sync": 64.58
@@ -5547,6 +5552,11 @@
     "lines": 0,
     "sync_events": 2
    },
+   "making": [
+    {},
+    {},
+    {}
+   ],
    "runs": [
     {
      "seconds": 501,
@@ -6600,6 +6610,11 @@
     "lines": 23,
     "sync_events": 3
    },
+   "making": [
+    {},
+    {},
+    {}
+   ],
    "runs": [
     {
      "seconds": 791,
@@ -6626,13 +6641,13 @@
      "edit": 91.58,
      "production": 100.0,
      "narrative": 95.72,
-     "identity": 93.71,
+     "identity": 100.0,
      "visual": 68.97,
      "motion": 90.95,
      "packaging": 100.0,
      "audio": 93.17,
      "sync": 89.0,
-     "total": 90.64
+     "total": 91.27
     },
     {
      "edit": 72.75,
@@ -6650,20 +6665,20 @@
      "edit": 66.02,
      "production": 92.75,
      "narrative": 98.32,
-     "identity": 82.45,
+     "identity": 87.14,
      "visual": 62.91,
      "motion": 34.63,
      "packaging": 91.88,
      "audio": 92.82,
      "sync": 90.67,
-     "total": 74.9
+     "total": 75.37
     }
    ],
    "gaps": {
     "edit": 25.56,
     "production": 7.25,
     "narrative": 4.27,
-    "identity": 37.76,
+    "identity": 44.05,
     "visual": 19.02,
     "motion": 63.57,
     "packaging": 8.12,
@@ -9957,6 +9972,29 @@
     "lines": 8,
     "sync_events": 1
    },
+   "making": [
+    {
+     "generation": {
+      "right": 0.0,
+      "wrong": 0.0,
+      "open": 100.0
+     }
+    },
+    {
+     "generation": {
+      "right": 100.0,
+      "wrong": 0.0,
+      "open": 0.0
+     }
+    },
+    {
+     "generation": {
+      "right": 72.5,
+      "wrong": 27.5,
+      "open": 0.0
+     }
+    }
+   ],
    "runs": [
     {
      "seconds": 523,
@@ -9983,13 +10021,13 @@
      "edit": 33.33,
      "production": 90.84,
      "narrative": 83.29,
-     "identity": 67.7,
+     "identity": 94.96,
      "visual": 87.86,
-     "motion": 78.58,
+     "motion": 84.53,
      "packaging": null,
      "audio": 97.85,
      "sync": 0.0,
-     "total": 71.24
+     "total": 75.17
     },
     {
      "edit": 76.92,
@@ -10020,9 +10058,9 @@
     "edit": 51.28,
     "production": 16.6,
     "narrative": 16.7,
-    "identity": 32.3,
+    "identity": 5.04,
     "visual": 6.25,
-    "motion": 20.39,
+    "motion": 26.34,
     "audio": 44.85,
     "sync": 43.33
    },
@@ -10030,11 +10068,11 @@
     "edit",
     "audio",
     "sync",
-    "identity",
     "motion",
     "narrative",
     "production",
-    "visual"
+    "visual",
+    "identity"
    ],
    "page": "https://www.douyin.com/video/7660038676201639219",
    "attribution": "抖音《圣母奶龙升天》#aigc",
@@ -10962,6 +11000,11 @@
     "lines": 11,
     "sync_events": 3
    },
+   "making": [
+    {},
+    {},
+    {}
+   ],
    "runs": [
     {
      "seconds": 846,
@@ -11012,20 +11055,20 @@
      "edit": 100.0,
      "production": 100.0,
      "narrative": 96.02,
-     "identity": 86.26,
+     "identity": 90.09,
      "visual": 62.53,
      "motion": 89.16,
      "packaging": 90.13,
      "audio": 64.03,
      "sync": 32.83,
-     "total": 84.32
+     "total": 84.7
     }
    ],
    "gaps": {
     "edit": 0.0,
     "production": 0.0,
     "narrative": 5.41,
-    "identity": 12.56,
+    "identity": 8.73,
     "visual": 16.23,
     "motion": 3.38,
     "packaging": 9.41,
@@ -11036,8 +11079,8 @@
     "sync",
     "audio",
     "visual",
-    "identity",
     "packaging",
+    "identity",
     "narrative",
     "motion",
     "edit",
@@ -14489,6 +14532,11 @@
     "lines": 68,
     "sync_events": 0
    },
+   "making": [
+    {},
+    {},
+    {}
+   ],
    "runs": [
     {
      "seconds": 1032,
@@ -14517,13 +14565,13 @@
      "edit": 97.96,
      "production": 99.74,
      "narrative": 87.56,
-     "identity": 88.58,
+     "identity": 97.11,
      "visual": 63.87,
      "motion": 89.29,
      "packaging": 98.61,
      "audio": 97.52,
      "sync": null,
-     "total": 89.43
+     "total": 90.33
     },
     {
      "edit": 72.89,
@@ -14554,7 +14602,7 @@
     "edit": 25.07,
     "production": 8.29,
     "narrative": 1.9,
-    "identity": 5.22,
+    "identity": 10.67,
     "visual": 24.9,
     "motion": 12.47,
     "packaging": 10.46,
@@ -14565,9 +14613,9 @@
     "edit",
     "visual",
     "motion",
+    "identity",
     "packaging",
     "production",
-    "identity",
     "narrative"
    ],
    "page": "https://www.douyin.com/video/7702931606138326315",
@@ -22573,6 +22621,11 @@
     "lines": 11,
     "sync_events": 4
    },
+   "making": [
+    {},
+    {},
+    {}
+   ],
    "runs": [
     {
      "seconds": 541,
@@ -24980,6 +25033,29 @@
     "lines": 32,
     "sync_events": 9
    },
+   "making": [
+    {
+     "generation": {
+      "right": 0.0,
+      "wrong": 0.0,
+      "open": 100.0
+     }
+    },
+    {
+     "generation": {
+      "right": 86.9,
+      "wrong": 0.0,
+      "open": 13.1
+     }
+    },
+    {
+     "generation": {
+      "right": 0.0,
+      "wrong": 13.1,
+      "open": 86.9
+     }
+    }
+   ],
    "runs": [
     {
      "seconds": 815,
@@ -30232,6 +30308,29 @@
     "lines": 5,
     "sync_events": 1
    },
+   "making": [
+    {
+     "processing": {
+      "right": 0.0,
+      "wrong": 0.0,
+      "open": 100.0
+     }
+    },
+    {
+     "processing": {
+      "right": 0.0,
+      "wrong": 100.0,
+      "open": 0.0
+     }
+    },
+    {
+     "processing": {
+      "right": 0.0,
+      "wrong": 0.0,
+      "open": 100.0
+     }
+    }
+   ],
    "runs": [
     {
      "seconds": 488,
@@ -31069,6 +31168,11 @@
     "lines": 0,
     "sync_events": 4
    },
+   "making": [
+    {},
+    {},
+    {}
+   ],
    "runs": [
     {
      "seconds": 722,
@@ -33607,6 +33711,11 @@
     "lines": 0,
     "sync_events": 8
    },
+   "making": [
+    {},
+    {},
+    {}
+   ],
    "runs": [
     {
      "seconds": 445,
@@ -33633,13 +33742,13 @@
      "edit": 100.0,
      "production": 100.0,
      "narrative": 89.92,
-     "identity": 89.71,
+     "identity": 100.0,
      "visual": 64.29,
-     "motion": 93.52,
+     "motion": 97.15,
      "packaging": 100.0,
      "audio": 83.33,
      "sync": 67.5,
-     "total": 88.84
+     "total": 90.42
     },
     {
      "edit": 100.0,
@@ -33670,9 +33779,9 @@
     "edit": 0.0,
     "production": 33.33,
     "narrative": 12.95,
-    "identity": 10.29,
+    "identity": 0.74,
     "visual": 20.39,
-    "motion": 11.32,
+    "motion": 14.95,
     "packaging": 20.0,
     "audio": 16.67,
     "sync": 19.37
@@ -33683,8 +33792,8 @@
     "packaging",
     "sync",
     "audio",
-    "narrative",
     "motion",
+    "narrative",
     "identity",
     "edit"
    ],
@@ -35614,6 +35723,29 @@
     "lines": 7,
     "sync_events": 5
    },
+   "making": [
+    {
+     "generation": {
+      "right": 100.0,
+      "wrong": 0.0,
+      "open": 0.0
+     }
+    },
+    {
+     "generation": {
+      "right": 100.0,
+      "wrong": 0.0,
+      "open": 0.0
+     }
+    },
+    {
+     "generation": {
+      "right": 0.0,
+      "wrong": 0.0,
+      "open": 100.0
+     }
+    }
+   ],
    "runs": [
     {
      "seconds": 508,
@@ -37821,6 +37953,29 @@
     "lines": 0,
     "sync_events": 13
    },
+   "making": [
+    {
+     "generation": {
+      "right": 100.0,
+      "wrong": 0.0,
+      "open": 0.0
+     }
+    },
+    {
+     "generation": {
+      "right": 100.0,
+      "wrong": 0.0,
+      "open": 0.0
+     }
+    },
+    {
+     "generation": {
+      "right": 0.0,
+      "wrong": 100.0,
+      "open": 0.0
+     }
+    }
+   ],
    "runs": [
     {
      "seconds": 537,
@@ -37847,13 +38002,13 @@
      "edit": 100.0,
      "production": 100.0,
      "narrative": 100.0,
-     "identity": 96.19,
+     "identity": 98.07,
      "visual": 77.06,
      "motion": 92.24,
      "packaging": null,
      "audio": 80.56,
      "sync": 67.85,
-     "total": 91.35
+     "total": 91.56
     },
     {
      "edit": 100.0,
@@ -37884,7 +38039,7 @@
     "edit": 0.0,
     "production": 0.0,
     "narrative": 29.58,
-    "identity": 2.72,
+    "identity": 1.46,
     "visual": 10.47,
     "motion": 12.37,
     "audio": 17.75,
@@ -40157,6 +40312,29 @@
     "lines": 6,
     "sync_events": 11
    },
+   "making": [
+    {
+     "source": {
+      "right": 0.0,
+      "wrong": 0.0,
+      "open": 100.0
+     }
+    },
+    {
+     "source": {
+      "right": 84.7,
+      "wrong": 0.0,
+      "open": 15.3
+     }
+    },
+    {
+     "source": {
+      "right": 3.2,
+      "wrong": 0.0,
+      "open": 96.8
+     }
+    }
+   ],
    "runs": [
     {
      "seconds": 612,
@@ -40183,13 +40361,13 @@
      "edit": 98.7,
      "production": 94.2,
      "narrative": 72.67,
-     "identity": 79.63,
+     "identity": 80.62,
      "visual": 76.61,
-     "motion": 64.28,
+     "motion": 67.67,
      "packaging": 98.33,
      "audio": 78.36,
      "sync": 57.08,
-     "total": 81.51
+     "total": 82.11
     },
     {
      "edit": 80.44,
@@ -40220,9 +40398,9 @@
     "edit": 18.26,
     "production": 5.7,
     "narrative": 20.12,
-    "identity": 11.38,
+    "identity": 10.39,
     "visual": 0.6,
-    "motion": 3.73,
+    "motion": 7.12,
     "packaging": 7.91,
     "audio": 30.55,
     "sync": 33.4
@@ -40234,8 +40412,8 @@
     "edit",
     "identity",
     "packaging",
-    "production",
     "motion",
+    "production",
     "visual"
    ],
    "page": "https://www.bilibili.com/video/BV1Jb411W7dH",
@@ -43409,6 +43587,11 @@
     "lines": 16,
     "sync_events": 13
    },
+   "making": [
+    {},
+    {},
+    {}
+   ],
    "runs": [
     {
      "seconds": 486,
@@ -43435,13 +43618,13 @@
      "edit": 100.0,
      "production": 100.0,
      "narrative": 75.22,
-     "identity": 93.34,
+     "identity": 97.68,
      "visual": 74.4,
      "motion": 90.84,
      "packaging": 100.0,
      "audio": 98.48,
      "sync": 98.69,
-     "total": 91.47
+     "total": 91.91
     },
     {
      "edit": 100.0,
@@ -43472,7 +43655,7 @@
     "edit": 4.33,
     "production": 0.0,
     "narrative": 8.0,
-    "identity": 2.05,
+    "identity": 3.59,
     "visual": 4.33,
     "motion": 34.29,
     "packaging": 2.86,
@@ -43485,9 +43668,9 @@
     "narrative",
     "edit",
     "visual",
+    "identity",
     "audio",
     "packaging",
-    "identity",
     "production"
    ],
    "page": "https://www.bilibili.com/video/BV1usooBQEqA",
@@ -45841,6 +46024,11 @@
     "lines": 0,
     "sync_events": 10
    },
+   "making": [
+    {},
+    {},
+    {}
+   ],
    "runs": [
     {
      "seconds": 506,
@@ -45867,13 +46055,13 @@
      "edit": 99.99,
      "production": 100.0,
      "narrative": 86.61,
-     "identity": 73.03,
+     "identity": 100.0,
      "visual": 64.29,
      "motion": 93.3,
      "packaging": 90.91,
      "audio": 96.55,
      "sync": 66.5,
-     "total": 86.96
+     "total": 89.65
     },
     {
      "edit": 99.99,
@@ -45891,20 +46079,20 @@
      "edit": 99.99,
      "production": 100.0,
      "narrative": 87.91,
-     "identity": 73.03,
+     "identity": 100.0,
      "visual": 63.27,
      "motion": 89.2,
      "packaging": 93.33,
      "audio": 100.0,
      "sync": 80.5,
-     "total": 87.45
+     "total": 90.15
     }
    ],
    "gaps": {
     "edit": 0.0,
     "production": 0.0,
     "narrative": 5.28,
-    "identity": 25.15,
+    "identity": 1.82,
     "visual": 29.59,
     "motion": 4.91,
     "packaging": 5.76,
@@ -45913,12 +46101,12 @@
    },
    "order": [
     "visual",
-    "identity",
     "sync",
     "audio",
     "packaging",
     "narrative",
     "motion",
+    "identity",
     "edit",
     "production"
    ],
@@ -47393,6 +47581,11 @@
     "lines": 10,
     "sync_events": 10
    },
+   "making": [
+    {},
+    {},
+    {}
+   ],
    "runs": [
     {
      "seconds": 641,
@@ -49001,7 +49194,7 @@
  ],
  "dims": {
   "edit": "剪辑",
-  "production": "制作",
+  "production": "形式",
   "narrative": "叙事",
   "identity": "主体",
   "visual": "摄影",
@@ -49075,11 +49268,11 @@
     "n_production": 17,
     "narrative": 87.32,
     "n_narrative": 17,
-    "identity": 91.21,
+    "identity": 96.34,
     "n_identity": 17,
     "visual": 72.64,
     "n_visual": 17,
-    "motion": 87.1,
+    "motion": 88.21,
     "n_motion": 17,
     "packaging": 95.69,
     "n_packaging": 15,
@@ -49087,7 +49280,7 @@
     "n_audio": 17,
     "sync": 58.59,
     "n_sync": 16,
-    "total": 85.81
+    "total": 86.49
    },
    "opus": {
     "edit": 82.65,
@@ -49096,7 +49289,7 @@
     "n_production": 17,
     "narrative": 88.77,
     "n_narrative": 17,
-    "identity": 91.65,
+    "identity": 93.74,
     "n_identity": 17,
     "visual": 73.57,
     "n_visual": 17,
@@ -49108,33 +49301,351 @@
     "n_audio": 17,
     "sync": 49.33,
     "n_sync": 16,
-    "total": 81.67
+    "total": 81.88
+   }
+  },
+  "pairs": {
+   "gemini-gpt": [
+    -1.3,
+    -4.69,
+    2.11
+   ],
+   "gemini-opus": [
+    3.31,
+    0.65,
+    6.13
+   ],
+   "gpt-opus": [
+    4.61,
+    2.1,
+    7.24
+   ]
+  },
+  "gaps": {
+   "edit": {
+    "gemini-gpt": [
+     4.42,
+     -5.89,
+     16.13,
+     17
+    ],
+    "gemini-opus": [
+     5.79,
+     -4.74,
+     17.56,
+     17
+    ],
+    "gpt-opus": [
+     1.37,
+     -4.37,
+     7.14,
+     17
+    ]
+   },
+   "production": {
+    "gemini-gpt": [
+     -2.13,
+     -7.45,
+     2.11,
+     17
+    ],
+    "gemini-opus": [
+     0.91,
+     -5.47,
+     7.46,
+     17
+    ],
+    "gpt-opus": [
+     3.04,
+     -3.05,
+     8.72,
+     17
+    ]
+   },
+   "narrative": {
+    "gemini-gpt": [
+     1.19,
+     -4.49,
+     6.44,
+     17
+    ],
+    "gemini-opus": [
+     -0.27,
+     -3.06,
+     2.64,
+     17
+    ],
+    "gpt-opus": [
+     -1.45,
+     -7.18,
+     4.82,
+     17
+    ]
+   },
+   "identity": {
+    "gemini-gpt": [
+     -4.38,
+     -10.48,
+     -0.22,
+     17
+    ],
+    "gemini-opus": [
+     -1.79,
+     -6.54,
+     1.72,
+     17
+    ],
+    "gpt-opus": [
+     2.59,
+     0.26,
+     5.16,
+     17
+    ]
+   },
+   "visual": {
+    "gemini-gpt": [
+     8.02,
+     3.49,
+     12.87,
+     17
+    ],
+    "gemini-opus": [
+     7.09,
+     3.21,
+     11.62,
+     17
+    ],
+    "gpt-opus": [
+     -0.93,
+     -5.88,
+     3.75,
+     17
+    ]
+   },
+   "motion": {
+    "gemini-gpt": [
+     -13.32,
+     -21.87,
+     -7.53,
+     17
+    ],
+    "gemini-opus": [
+     4.09,
+     -1.28,
+     10.7,
+     17
+    ],
+    "gpt-opus": [
+     17.41,
+     11.05,
+     24.61,
+     17
+    ]
+   },
+   "packaging": {
+    "gemini-gpt": [
+     -4.12,
+     -8.62,
+     0.94,
+     15
+    ],
+    "gemini-opus": [
+     1.74,
+     -2.75,
+     5.97,
+     15
+    ],
+    "gpt-opus": [
+     5.85,
+     -0.96,
+     11.38,
+     15
+    ]
+   },
+   "audio": {
+    "gemini-gpt": [
+     0.58,
+     -7.53,
+     9.56,
+     17
+    ],
+    "gemini-opus": [
+     6.78,
+     0.66,
+     13.42,
+     17
+    ],
+    "gpt-opus": [
+     6.2,
+     -4.69,
+     16.66,
+     17
+    ]
+   },
+   "sync": {
+    "gemini-gpt": [
+     -4.75,
+     -19.41,
+     8.26,
+     16
+    ],
+    "gemini-opus": [
+     4.51,
+     -11.79,
+     21.64,
+     16
+    ],
+    "gpt-opus": [
+     9.26,
+     -4.71,
+     23.3,
+     16
+    ]
+   },
+   "cuts_missed": {
+    "gemini-gpt": [
+     0.59,
+     -0.06,
+     1.59,
+     17
+    ],
+    "gemini-opus": [
+     0,
+     -0.76,
+     0.65,
+     17
+    ],
+    "gpt-opus": [
+     -0.59,
+     -1.47,
+     0,
+     17
+    ]
+   },
+   "false_cuts_per_min": {
+    "gemini-gpt": [
+     -0.87,
+     -2.19,
+     0.33,
+     17
+    ],
+    "gemini-opus": [
+     -3.91,
+     -10.33,
+     -0.26,
+     17
+    ],
+    "gpt-opus": [
+     -3.04,
+     -8.54,
+     0.13,
+     17
+    ]
+   },
+   "seconds": {
+    "gemini-gpt": [
+     -88.12,
+     -176.06,
+     5.76,
+     17
+    ],
+    "gemini-opus": [
+     51.35,
+     -77.06,
+     172.65,
+     17
+    ],
+    "gpt-opus": [
+     139.47,
+     34.18,
+     226.06,
+     17
+    ]
+   }
+  },
+  "rank": [
+   "gpt",
+   "gemini",
+   "opus"
+  ],
+  "rank_changes": {
+   "without_dimension": {
+    "motion": [
+     "gemini",
+     "gpt",
+     "opus"
+    ]
+   },
+   "without_video": {}
+  },
+  "baselines": {
+   "blank": {
+    "edit": 17.65,
+    "n_edit": 17,
+    "production": 14.44,
+    "n_production": 17,
+    "narrative": 0.0,
+    "n_narrative": 17,
+    "identity": 0.0,
+    "n_identity": 17,
+    "visual": 9.27,
+    "n_visual": 17,
+    "motion": 0.0,
+    "n_motion": 17,
+    "packaging": 0.0,
+    "n_packaging": 15,
+    "audio": 0.0,
+    "n_audio": 17,
+    "sync": 0.0,
+    "n_sync": 16,
+    "total": 6.2
+   },
+   "every_3s": {
+    "edit": 10.61,
+    "n_edit": 17,
+    "production": 66.81,
+    "n_production": 17,
+    "narrative": 0.0,
+    "n_narrative": 17,
+    "identity": 0.0,
+    "n_identity": 17,
+    "visual": 49.37,
+    "n_visual": 17,
+    "motion": 0.0,
+    "n_motion": 17,
+    "packaging": 0.0,
+    "n_packaging": 15,
+    "audio": 0.0,
+    "n_audio": 17,
+    "sync": 0.0,
+    "n_sync": 16,
+    "total": 19.02
    }
   },
   "by_group": {
    "实拍": {
+    "gpt": 89.58,
     "gemini": 88.94,
-    "gpt": 88.67,
-    "opus": 85.08
+    "opus": 85.75
    },
    "AI 生成": {
+    "gpt": 81.63,
     "gemini": 82.89,
-    "gpt": 80.73,
-    "opus": 76.62
+    "opus": 76.72
    },
    "实拍和 AI 混合": {
+    "gpt": 89.26,
     "gemini": 81.32,
-    "gpt": 88.77,
-    "opus": 79.7
+    "opus": 79.86
    },
    "动画和渲染": {
+    "gpt": 86.26,
     "gemini": 87.73,
-    "gpt": 85.82,
     "opus": 84.35
    },
    "二次剪辑": {
+    "gpt": 87.01,
     "gemini": 82.85,
-    "gpt": 86.48,
     "opus": 83.59
    }
   },
@@ -49145,28 +49656,20 @@
    "动画和渲染": 4,
    "二次剪辑": 2
   },
-  "pairs": {
-   "gemini-gpt": [
-    -0.62,
-    -4.26,
-    2.98
-   ],
-   "gemini-opus": [
-    3.52,
-    0.86,
-    6.36
-   ],
-   "gpt-opus": [
-    4.14,
-    1.64,
-    6.69
-   ]
+  "diagnostics": {
+   "gpt": {
+    "cuts_missed": 0.24,
+    "false_cuts_per_min": 1.76
+   },
+   "gemini": {
+    "cuts_missed": 0.82,
+    "false_cuts_per_min": 0.89
+   },
+   "opus": {
+    "cuts_missed": 0.82,
+    "false_cuts_per_min": 4.8
+   }
   },
-  "rank_base": [
-   "gpt",
-   "gemini",
-   "opus"
-  ],
   "run": {
    "gpt": {
     "mean_seconds": 633

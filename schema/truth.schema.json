@@ -28,7 +28,8 @@
     "spec": {
       "enum": [
         "0.10",
-        "0.11"
+        "0.11",
+        "0.12"
       ]
     },
     "truth_version": {
@@ -262,6 +263,13 @@
               "minLength": 2
             },
             "uniqueItems": true
+          },
+          "part_of": {
+            "type": "string",
+            "minLength": 1
+          },
+          "unlisted": {
+            "type": "boolean"
           }
         }
       }

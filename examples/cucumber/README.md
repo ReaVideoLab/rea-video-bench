@@ -17,4 +17,8 @@ Rescore it from the repository root. No model is called. 在仓库根目录重�
 .venv/bin/python scripts/aggregate.py examples/cucumber -o out/cucumber.json
 ```
 
-Expected totals / 应得总分：GPT **86.96**, Gemini **93.68**, Opus **87.45**.
+Expected totals / 应得总分：GPT **89.65**, Gemini **93.68**, Opus **90.15**.
+
+These answers have no facts table, so the judge transcribed every field. GPT and Opus list the cut pieces as separate subjects. `part_of` folds them back into the cucumber, so finer detail costs nothing.
+
+这几份答卷没有事实表，全部字段由判官转写。GPT 和 Opus 把切开的几段单独列成主体，`part_of` 会把它们并回黄瓜，拆得细不扣分。

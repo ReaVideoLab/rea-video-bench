@@ -15,7 +15,7 @@ EXAMPLE = ROOT / "examples/cucumber"
 class Example(unittest.TestCase):
     def test_published_scores_reproduce(self):
         totals = {m: x["total"] for m, x in aggregate(EXAMPLE)["overall"].items()}
-        self.assertEqual(totals, {"gpt": 86.96, "gemini": 93.68, "opus": 87.45})
+        self.assertEqual(totals, {"gpt": 89.65, "gemini": 93.68, "opus": 90.15})
 
     def test_files_are_valid(self):
         truth = yaml.safe_load((EXAMPLE / "truth/live_replay_cucumber.yaml").read_text(encoding="utf-8"))

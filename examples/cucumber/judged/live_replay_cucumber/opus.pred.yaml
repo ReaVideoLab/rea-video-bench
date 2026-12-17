@@ -32,14 +32,17 @@ cast:
     points: [整根绿色黄瓜, 被切成一长两短三段]
   - id: O1a
     kind: prop
+    part_of: O1
     shots: [1, 2]
     points: []
   - id: O1b
     kind: prop
+    part_of: O1
     shots: [1, 2]
     points: [切面浅绿色]
   - id: O1c
     kind: prop
+    part_of: O1
     shots: [1, 2]
     points: []
   - id: O2
@@ -52,6 +55,7 @@ cast:
     points: [深色笔记本电脑, 屏幕白底显示计时器]
   - id: O4
     kind: prop
+    part_of: O3
     shots: [1, 2]
     points: [下方垫着带彩色灯圈的底座]
   - id: S1

@@ -100,6 +100,11 @@ def extract(markdown: str) -> dict:
 def merge(facts: dict, prediction: dict) -> dict:
     """Replace the judge's transcription of the fixed-format fields with the contestant's own facts."""
     out = deepcopy(prediction)
+    worded = out["texts"]
     for key in COPIED:
         out[key] = deepcopy(facts[key])
+    # Style names are free text, so the judge words them like the truth, one entry per fact.
+    if len(worded) == len(out["texts"]):
+        for x, y in zip(out["texts"], worded):
+            x.update({k: y[k] for k in ("style", "animation") if k in y})
     return out

@@ -21,6 +21,7 @@ from statistics import mean
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import baselines  # noqa: E402
 from scoring import VERSION, WEIGHTS, diagnose, score  # noqa: E402
 
 SEED = 20261214
@@ -49,7 +50,8 @@ def load(run: Path) -> dict:
             else:
                 p = yaml.safe_load(pred.read_text(encoding="utf-8"))
                 s, d = score(g, p), diagnose(g, p)
-            rows[(vid, model)] = {"scores": s, "diagnostics": d, "failed": failed}
+            rows[(vid, model)] = {"scores": s, "diagnostics": d, "failed": failed, "status": meta["status"],
+                                  "seconds": meta.get("seconds")}
     return rows
 
 
@@ -82,6 +84,45 @@ def bootstrap(rows, vids, a, b, n=1000):
     return [round(point, 2), round(diffs[int(0.025 * len(diffs))], 2), round(diffs[int(0.975 * len(diffs)) - 1], 2)]
 
 
+def reading(row, k):
+    """A dimension score, a diagnostic or the answer time of one result."""
+    return row["scores"][k] if k in row["scores"] else row["seconds"] if k == "seconds" else row["diagnostics"].get(k)
+
+
+def gap(rows, vids, a, b, k, n=1000):
+    """Mean paired difference a - b of one reading, its 95% bootstrap interval and the videos behind it."""
+    pairs = [(reading(rows[(v, a)], k), reading(rows[(v, b)], k)) for v in vids]
+    diffs = [x - y for x, y in pairs if x is not None and y is not None]
+    if not diffs:
+        return None
+    rnd = random.Random(SEED)
+    means = sorted(mean(rnd.choices(diffs, k=len(diffs))) for _ in range(n))
+    return [round(x, 2) for x in (mean(diffs), means[int(0.025 * n)], means[int(0.975 * n) - 1])] + [len(diffs)]
+
+
+def order_by_total(rows, vids, models, weights=WEIGHTS):
+    return sorted(models, key=lambda m: -summarize(rows, vids, m, weights)["total"])
+
+
+def rank_changes(rows, vids, models, rank):
+    """Which single dimension or video the order of the models depends on."""
+    orders = {
+        "without_dimension": {k: order_by_total(rows, vids, models, {d: w for d, w in WEIGHTS.items() if d != k}) for k in WEIGHTS},
+        "without_video": {v: order_by_total(rows, [x for x in vids if x != v], models) for v in vids} if len(vids) > 1 else {},
+    }
+    return {name: {k: order for k, order in found.items() if order != rank} for name, found in orders.items()}
+
+
+def floor(run: Path, vids):
+    """What an answer scores without looking at the video."""
+    rows = {}
+    for v in vids:
+        g = yaml.safe_load((run / "truth" / f"{v}.yaml").read_text(encoding="utf-8"))
+        for name, p in baselines.answers(g["shots"][-1]["t"][1]).items():
+            rows[(v, name)] = {"scores": score(g, p)}
+    return {name: summarize(rows, vids, name) for name in dict.fromkeys(n for _, n in rows)}
+
+
 def diagnostic_means(rows, vids, model):
     keys = sorted({k for v in vids for k, x in rows[(v, model)]["diagnostics"].items() if not isinstance(x, dict)})
     out = {}
@@ -108,7 +149,7 @@ def aggregate(run: Path, calibration: dict | None = None) -> dict:
             shifted[f"{k}{s:+d}%"] = {**WEIGHTS, k: WEIGHTS[k] * (1 + s / 100)}
     changes = {}
     for name, w in shifted.items():
-        order = sorted(models, key=lambda m: -summarize(rows, vids, m, w)["total"])
+        order = order_by_total(rows, vids, models, w)
         if order != rank:
             changes[name] = order
     untrusted = sorted(k for k, v in (calibration or {}).items() if k in WEIGHTS and not v["trusted"])
@@ -122,7 +163,11 @@ def aggregate(run: Path, calibration: dict | None = None) -> dict:
         "overall": overall,
         "rank": rank,
         "pairs": {f"{a}-{b}": bootstrap(rows, vids, a, b) for a, b in combinations(models, 2)},
+        "gaps": {k: {f"{a}-{b}": gap(rows, vids, a, b, k) for a, b in combinations(models, 2)}
+                 for k in (*WEIGHTS, "cuts_missed", "false_cuts_per_min", "seconds")},
         "rank_changes_under_weight_shift": changes,
+        "rank_changes": rank_changes(rows, vids, models, rank),
+        "baselines": floor(run, vids),
         "diagnostics": {m: diagnostic_means(rows, vids, m) for m in models},
         "per_video": {f"{v}/{m}": rows[(v, m)] for v, m in sorted(rows)},
     }
@@ -142,6 +187,6 @@ if __name__ == "__main__":
         calibration = calibration.get("calibration", calibration)
     result = aggregate(args.run, calibration)
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(json.dumps({k: result[k] for k in ("overall", "rank", "pairs", "rank_changes_under_weight_shift",
+    print(json.dumps({k: result[k] for k in ("overall", "rank", "pairs", "rank_changes_under_weight_shift", "rank_changes",
                                                "low_confidence", "total_trusted_dims")},
                      ensure_ascii=False, indent=1))

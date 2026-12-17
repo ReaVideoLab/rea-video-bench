@@ -3,7 +3,7 @@
 function createHome(sheets){
  const abilities=[
   ['edit','分镜和切点','哪里换镜头，用的什么转场'],
-  ['production','怎么做的','实拍、AI 生成、动画还是后期合成'],
+  ['production','画面形式','写实、动画还是图文，怎么动，有没有叠加层'],
   ['visual','景别和运镜','远近、构图、镜头怎么动、色调'],
   ['identity','人物和道具','出场的人、物和场景，换装后是不是同一人'],
   ['motion','动作和操作步骤','谁在什么时候做了什么'],
@@ -23,7 +23,7 @@ function createHome(sheets){
    ids:['live_transition_outfit','ai_single_shot_mv','ai_motion_transfer_cat','film_fan_edit_joker']},
   {key:'story',name:'剧情广告和漫剧',need:'最在意故事怎么铺、镜头怎么分。',focus:['narrative','edit','visual'],
    ids:['ai_story_skydive_ad','still_motion_comic_tts']},
-  {key:'anim',name:'动画、三维和科普',need:'最在意是怎么做出来的、画面怎么动。',focus:['production','motion','visual'],
+  {key:'anim',name:'动画、三维和科普',need:'最在意画面是什么形式、怎么动。',focus:['production','motion','visual'],
    ids:['anim2d_hair_love','stop_motion_guacamole','cg3d_gear_sim','code_render_esfp']},
   {key:'action',name:'动作挑战和魔术',need:'最在意动作做了几次、先后顺序，和人去了哪里。',focus:['motion','identity','edit'],
    ids:['live_replay_cucumber','live_hidden_cut_mirror']}
@@ -43,7 +43,7 @@ function createHome(sheets){
   return {vals,best:order[0],second:order[1],gap:vals[order[0]]-vals[order[1]]};
  };
 
- const board=/*BOARD*/null({abilities,t,count:k=>scoreNote(videos.map((_,i)=>i),k)});
+ const board=/*BOARD*/null({abilities,t,esc,count:k=>scoreNote(videos.map((_,i)=>i),k)});
  const page=document.createElement('section');
  page.id='home';page.hidden=true;
  $('#cinema').before(page);
@@ -66,8 +66,9 @@ function createHome(sheets){
    <div><p class="eyebrow">${t('ReaVideo Bench · 首轮试评 · {n} 条视频',{n:videos.length})}</p>
     <h1>把一条视频丢给 AI，<br><em>它能帮你拆出什么？</em></h1>
     <p class="lede">GPT、Gemini 和 Claude Opus 拆解同一批短视频，再逐项和标答比对。先看总榜，再按能力或视频类型，找出适合你的那个。</p>
-    <div class="heroActions"><a class="primary" href="#abilities">按能力看</a><a class="link" href="#uses">按视频类型看</a></div></div>
+    <div class="heroActions"><a class="primary" href="#picks">按要做的事选</a><a class="link" href="#uses">按视频类型看</a></div></div>
    ${board.overall()}</div>
+  ${board.picks()}
   ${board.strip()}
   ${board.byAbility()}
   <section class="block" id="uses"><div class="blockHead"><div><span class="level">分榜</span><h2>按视频类型看</h2></div><small>每类只有 2 至 5 条，只作参考。≥90 高吻合，75 至不足 90 需核对，&lt;75 仅供参考。</small></div>
@@ -148,7 +149,7 @@ function createHome(sheets){
  }
 
  const choices=new Map();
- const anchors=['uses','abilities'];
+ const anchors=['uses','abilities','picks'];
  function owns(name){return !name||name==='home'||name==='use'||anchors.includes(name)}
  function show(name,arg,a,b){
   const use=uses.find(u=>u.key===arg);
