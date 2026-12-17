@@ -309,7 +309,17 @@ button.on,.primary,.action{color:white;background:var(--blue);border-color:var(-
 #method .two>div{min-width:0}
 #method table{margin-top:12px}
 .heatmap .heatHead{margin-bottom:8px}
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}footer p{margin:0}.contact{display:flex;flex-wrap:wrap;gap:6px 16px}.contact a{color:var(--blue)}
+footer .credits{display:grid;grid-template-columns:1.1fr 1.1fr 1fr .8fr;gap:20px 32px;padding:10px 0 24px}
+footer .credits>div{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+footer .credits h2{font-size:13px;font-weight:550;letter-spacing:0;margin-bottom:6px}
+footer .credits a{max-width:100%;overflow-wrap:anywhere;padding:3px 0;color:var(--ink);font-size:14px}
+footer .credits .primaryLink{color:var(--ink);font-size:17px;font-weight:650}
+footer .credits .primaryLink span{color:var(--blue);font-weight:400}
+footer .pilot{border-top:1px solid var(--line);padding-top:16px}
+footer .credits a:hover{color:var(--blue)}
+footer a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1040px){footer .credits{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){footer .credits{grid-template-columns:1fr}footer .credits a{padding:6px 0}}
 /* One clip at a time, with a searchable in-page switcher. */
 #detail .intro{align-items:center}
 #detail .intro h1{font-size:30px;margin-top:0}
@@ -410,7 +420,32 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}fo
 <details class="fold" id="frames" hidden></details>
 <details class="fold" id="prompt" hidden></details>
 <details class="fold" id="audit"><summary>原始答卷、用时与标答统计</summary><div id="runs"></div></details></section>
-<footer><p>首轮试评 · 每条运行一次。合成标答尚未人工抽查。</p><p class="contact"><span>发现问题，或想推荐视频？</span><a href="https://github.com/videomd/rea-video-bench/issues/new/choose" target="_blank" rel="noopener">提 issue ↗</a><a href="mailto:juneyaooo@gmail.com">juneyaooo@gmail.com</a></p></footer>
+<footer>
+ <div class="credits">
+  <div>
+   <h2>评测仓库</h2>
+   <a class="primaryLink" href="https://github.com/videomd/rea-video-bench" target="_blank" rel="noopener noreferrer">rea-video-bench <span aria-hidden="true">↗</span></a>
+   <a href="https://github.com/videomd/rea-video-bench/issues/new/choose" target="_blank" rel="noopener noreferrer">反馈或推荐视频</a>
+  </div>
+  <div>
+   <h2>开源视频拆解工具</h2>
+   <a class="primaryLink" href="https://github.com/JuneYaooo/rea-video" target="_blank" rel="noopener noreferrer">rea-video <span aria-hidden="true">↗</span></a>
+   <a href="https://reavideo.ai/zh/" target="_blank" rel="noopener noreferrer">reavideo.ai</a>
+   <a href="https://reavideo.ai/zh/docs/" target="_blank" rel="noopener noreferrer">拆解自己的视频</a>
+  </div>
+  <div>
+   <h2>联系我们</h2>
+   <a class="primaryLink" href="mailto:Juneyaooo@gmail.com">Juneyaooo@gmail.com</a>
+  </div>
+  <div>
+   <h2>关注我们 · X</h2>
+   <a href="https://x.com/yao_june12106" target="_blank" rel="noopener noreferrer">@yao_june12106</a>
+   <a href="https://x.com/lightcityfran" target="_blank" rel="noopener noreferrer">@lightcityfran</a>
+   <a href="https://x.com/Tobin2027" target="_blank" rel="noopener noreferrer">@Tobin2027</a>
+  </div>
+ </div>
+ <p class="pilot">首轮试评 · 每条运行一次。合成标答尚未人工抽查。</p>
+</footer>
 </main>
 <dialog><div class="title"><h3 id="answerTitle"></h3><button id="close">关闭</button></div><pre></pre></dialog>
 <script>
@@ -536,7 +571,7 @@ function selectDimension(k){
 }
 function guide(){
  report.innerHTML=`<div class="reporthead">
- <div><div class="headline"><h1>视频逆向能力评测</h1><span>首轮试评 · 2026.12.15 · v0.11</span></div>
+ <div><div class="headline"><h1>视频逆向能力评测</h1><span>首轮试评 · v0.11</span></div>
  <p>${groups.length} 类视频 · ${videos.length} 条原片 · ${done} 份答卷 · 有效计分 ${valid} / ${possible}（${(100*valid/possible).toFixed(1)}%）</p></div>
  <div class="totals" aria-label="综合得分，满分 100 分">${summary.rank_base.map(m=>{
   const j=models.indexOf(m);
@@ -883,7 +918,7 @@ function route(){
   $('#detail').hidden=true;report.hidden=true;report.replaceChildren();
   cinema.navigate(false,true,page,arg);
   usesPage.show(page,arg,dim,extra);
-  window.scrollTo(0,0);return
+  return
  }
  usesPage?.hide();
  const legacy=page==='videos';
@@ -893,7 +928,7 @@ function route(){
  $('#picker').open=false;
  const overview=publicView?(page==='guide'||page==='overview'):!detail;
  $('#detail').hidden=!detail;report.hidden=!overview;
- cinema?.navigate(detail,overview,page,arg);
+ cinema?.navigate(detail,overview,page,arg,dim);
  if(!publicView)document.querySelectorAll('nav a').forEach((a,i)=>{
   const active=i===Number(detail);
   a.classList.toggle('on',active);

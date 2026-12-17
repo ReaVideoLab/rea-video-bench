@@ -42,7 +42,7 @@ for (const v of videos) {
 const scenes = JSON.parse(await read('site/data/scenes.json'));
 const excerpts = JSON.parse(await read('site/data/excerpts.json'));
 assert.deepEqual(Object.keys(scenes).sort(), videos.map(v=>v.id).sort());
-const assets = [];
+const assets = ['favicon.ico', 'favicon.svg'];
 for (const [id, scene] of Object.entries(scenes)) {
   const v = videos.find(item=>item.id===id);
   const record = excerpts[id];
@@ -115,7 +115,10 @@ for (const [file, dir, source, results] of pages) {
     [id,{...scene,copy:lang==='zh'?zh:en,cues:cues[lang],peaks:excerpts[id].peaks}]));
   const payload = JSON.stringify(results);
   assert.doesNotMatch(payload, /"(answers|poster|frames|before_after|wave|file|review|action)"\s*:|data:|\.mp4|\/Users\/|\/Volumes\//i);
-  const html = source.replace('</style>', () => styles + cinemaStyle + '</style>')
+  const html = source.replace('</title>', `</title>
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">`)
+    .replace('</style>', () => styles + cinemaStyle + '</style>')
     .replace('/*SCENES*/{}', () => JSON.stringify(localized))
     .replace('/*SHEETS*/{}', () => JSON.stringify(localSheets(lang)).replaceAll('<', '\\u003c'))
     .replace('</nav>', '</nav>' + picker.replace('value="' + file + '"', 'selected value="' + file + '"'))

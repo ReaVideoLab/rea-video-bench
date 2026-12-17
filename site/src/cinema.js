@@ -397,7 +397,7 @@ function createCinema(scenes){
   const fallback=event?(Math.max(start,event[0])+Math.min(end,event[1]))/2:scene.at;
   seek(dim===scene.dim?scene.at:t>=start&&t<end?t:fallback);
  }
- function navigate(inDetail,overview,page,arg){
+ function navigate(inDetail,overview,page,arg,atTime){
   home.hidden=overview;
   const active=overview?guideLink:homeLink;
   for(const link of nav.children){
@@ -409,9 +409,13 @@ function createCinema(scenes){
   if(!inDetail){
    const next=page==='reel'&&order.includes(Number(arg))?Number(arg):remembered;
    open(next,false);
+   // A shot list can link to a frame inside the published clip, in source seconds.
+   const t=Number(atTime);
+   if(page==='reel' && next===Number(arg) && atTime && t>=start && t<end)seek(t);
   }
  }
  homeLink.onclick=()=>{if(homeLink.hash===location.hash)window.scrollTo(0,0)};
  guideLink.onclick=()=>{if(guideLink.hash===location.hash)window.scrollTo(0,0)};
- return {open,seek,setDimension,navigate,thumbnail,order,restore,current:()=>remembered,dimension:()=>scene.dim};
+ return {open,seek,setDimension,navigate,thumbnail,order,restore,current:()=>remembered,dimension:()=>scene.dim,
+  windowFor:index=>scenes[videos[index].id].window};
 }
