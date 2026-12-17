@@ -1,0 +1,335 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "rea-video-bench entry",
+  "type": "object",
+  "required": [
+    "id",
+    "tier",
+    "group",
+    "truth_source",
+    "license",
+    "duration"
+  ],
+  "anyOf": [
+    {
+      "required": [
+        "label"
+      ]
+    },
+    {
+      "required": [
+        "segments"
+      ]
+    },
+    {
+      "properties": {
+        "truth_source": {
+          "const": "pending"
+        }
+      },
+      "required": [
+        "truth_source"
+      ]
+    }
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "tier": {
+      "enum": [
+        "constructed",
+        "curated",
+        "wild"
+      ]
+    },
+    "split": {
+      "enum": [
+        "dev",
+        "test",
+        "private"
+      ]
+    },
+    "group": {
+      "type": "string",
+      "description": "same source = same group"
+    },
+    "truth_source": {
+      "enum": [
+        "constructed",
+        "production_log",
+        "publisher",
+        "creator_statement",
+        "human",
+        "pending"
+      ]
+    },
+    "agreement": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "url": {
+      "type": "string",
+      "description": "where the video can be downloaded"
+    },
+    "page": {
+      "type": "string",
+      "description": "human-readable source page"
+    },
+    "file": {
+      "type": "string",
+      "description": "path under media/, e.g. media/live_action/xxx.mp4"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "license": {
+      "type": "string",
+      "description": "SPDX id, 'pexels', 'pixabay', 'mixkit', 'public-domain', 'own', or 'link-only'"
+    },
+    "redistributable": {
+      "type": "boolean"
+    },
+    "attribution": {
+      "type": "string"
+    },
+    "duration": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "width": {
+      "type": "integer"
+    },
+    "height": {
+      "type": "integer"
+    },
+    "fps": {
+      "type": "number"
+    },
+    "label": {
+      "$ref": "#/$defs/labelish"
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "$ref": "#/$defs/labelish"
+          }
+        ],
+        "minItems": 3,
+        "maxItems": 3
+      }
+    },
+    "ai_processed": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "face_swap",
+          "lipsync",
+          "stylize",
+          "inpaint",
+          "upscale",
+          "motion_transfer",
+          "none"
+        ]
+      }
+    },
+    "generator": {
+      "type": "string",
+      "description": "model or tool that made the picture, e.g. seedance-2.0, blender-4.2, remotion"
+    },
+    "film_base": {
+      "enum": [
+        "live_action",
+        "cg_3d",
+        "anim_2d",
+        "stop_motion",
+        "mixed"
+      ]
+    },
+    "real_material": {
+      "oneOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "array"
+        }
+      ]
+    },
+    "cuts": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    },
+    "cut_tolerance": {
+      "type": "number"
+    },
+    "overlays": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "enum": [
+              "subtitle",
+              "title",
+              "label",
+              "sticker",
+              "pip",
+              "template"
+            ]
+          }
+        ],
+        "minItems": 3
+      }
+    },
+    "audio": {
+      "type": "object"
+    },
+    "packaging_truth": {
+      "type": "string"
+    },
+    "sfx_truth": {
+      "type": "string"
+    },
+    "variant_of": {
+      "type": "string",
+      "description": "id of the entry this one was re-encoded or resized from"
+    },
+    "variant": {
+      "type": "string",
+      "description": "e.g. 480p, wechat_transcode, crop_9x16"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string"
+    },
+    "clip": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "start/end seconds cut from url; the cut is re-encoded at crf 16"
+    },
+    "difficulty": {
+      "enum": [
+        "easy",
+        "medium",
+        "hard"
+      ]
+    },
+    "method": {
+      "enum": [
+        "live_edit",
+        "live_transition_fx",
+        "live_speed_replay",
+        "live_hidden_cut",
+        "live_screen_ai_mixed",
+        "ai_single_shot",
+        "ai_multi_shot_story",
+        "ai_live_mix",
+        "ai_motion_transfer",
+        "avatar",
+        "live_ai_processed",
+        "code_render",
+        "cg_3d",
+        "anim_2d",
+        "stop_motion",
+        "film_edit",
+        "still_motion_tts"
+      ],
+      "description": "creation method of the whole video (docs/eval.md); the eval set keeps one video per method"
+    },
+    "content_type": {
+      "type": "string",
+      "description": "what the video is about (开箱, 剧情, 带货广告 …); a tag, not a selection axis"
+    },
+    "truth": {
+      "type": "string",
+      "description": "path of the per-shot truth file under truth/"
+    }
+  },
+  "$defs": {
+    "label": {
+      "enum": [
+        "live_action",
+        "ai_video",
+        "avatar",
+        "cg_3d",
+        "code_render",
+        "screen_capture",
+        "still_motion",
+        "static_hold",
+        "anim_2d",
+        "stop_motion",
+        "film_footage"
+      ]
+    },
+    "labelish": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/label"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/label"
+          },
+          "minItems": 1
+        }
+      ]
+    },
+    "method": {
+      "enum": [
+        "live_edit",
+        "live_transition_fx",
+        "live_speed_replay",
+        "live_hidden_cut",
+        "live_screen_ai_mixed",
+        "ai_single_shot",
+        "ai_multi_shot_story",
+        "ai_live_mix",
+        "ai_motion_transfer",
+        "avatar",
+        "live_ai_processed",
+        "code_render",
+        "cg_3d",
+        "anim_2d",
+        "stop_motion",
+        "film_edit",
+        "still_motion_tts"
+      ]
+    }
+  }
+}

@@ -1,0 +1,140 @@
+spec: '0.10'
+fps: 30
+cuts:
+  - {t: 8.03, type: hard}
+speed:
+  - {t: [8.03, 15.433], type: slow}
+narrative:
+  segments:
+    - {t: [0, 2.4], role: context}
+    - {t: [2.4, 3.57], role: turn}
+    - {t: [3.57, 4.9], role: context}
+    - {t: [4.9, 5.93], role: payoff}
+    - {t: [5.93, 8.03], role: payoff}
+    - {t: [8.03, 12.4], role: info}
+    - {t: [12.4, 15.433], role: info}
+  points:
+    - 男子用电脑计时器给自己切黄瓜计时
+    - 第一次立起的黄瓜松手后倒下
+    - 黄瓜倒下后男子重新把它立稳
+    - 男子拍键盘启动计时后抓刀两刀把黄瓜切成三段
+    - 男子放下刀再拍键盘停表
+    - 计时器停在 00:00.79
+    - 后半段是同一过程的慢动作回放
+cast:
+  - id: P1
+    kind: person
+    shots: [1, 2]
+    points: [深色后梳头发, 留小胡子, 浅米灰色高领毛衣]
+  - id: O1
+    kind: prop
+    shots: [1, 2]
+    points: [整根绿色黄瓜, 被切成一长两短三段]
+  - id: O1a
+    kind: prop
+    shots: [1, 2]
+    points: []
+  - id: O1b
+    kind: prop
+    shots: [1, 2]
+    points: [切面浅绿色]
+  - id: O1c
+    kind: prop
+    shots: [1, 2]
+    points: []
+  - id: O2
+    kind: prop
+    shots: [1, 2]
+    points: [红色刀柄, 细长银色刀身]
+  - id: O3
+    kind: prop
+    shots: [1, 2]
+    points: [深色笔记本电脑, 屏幕白底显示计时器]
+  - id: O4
+    kind: prop
+    shots: [1, 2]
+    points: [下方垫着带彩色灯圈的底座]
+  - id: S1
+    kind: scene
+    shots: [1, 2]
+    points: []
+  - id: S2
+    kind: scene
+    shots: [1, 2]
+    points: []
+relations:
+  - {subject: P1, target: O1, relation: 切开}
+  - {subject: P1, target: O2, relation: 使用}
+  - {subject: P1, target: O3, relation: 操作计时}
+shots:
+  - t: [0, 8.03]
+    production: &prod
+      source: own
+      generation: live_action
+      representation: realistic
+      motion: continuous
+      processing: unknown
+      composition: []
+      real_material: present
+    shot_size: MCU
+    camera: [static]
+    style: &style {look: photoreal, grade: unknown, light: [unknown, unknown], composition: asymmetric}
+    points:
+      - 男子坐在画面左侧
+      - 笔记本电脑在画面右侧
+      - 黄瓜和刀在画面中下部的浅灰色桌面上
+      - 背景是黑墙和缠着白花的白色拱形格窗
+  - t: [8.03, 15.433]
+    production: *prod
+    shot_size: MCU
+    camera: [static]
+    style: *style
+    points:
+      - 与镜头 1 同一机位同一取景
+      - 画面是镜头 1 切黄瓜过程的慢放
+      - 三段黄瓜最后散落在桌面前景
+events:
+  - {id: stand_up, t: [0.53, 1.0], subject: P1, action: 扶起黄瓜立在桌上, target: O1, from_state: 横放, to_state: 直立}
+  - {id: fall, t: [2.4, 2.53], subject: O1, action: 倒下, direction: 朝镜头方向, from_state: 直立, to_state: 倒在桌上, after: stand_up}
+  - {id: grab_back, t: [2.87, 3.2], subject: P1, action: 按住并抓回黄瓜, target: O1, after: fall}
+  - {id: restand, t: [3.23, 3.57], subject: P1, action: 重新立起黄瓜, target: O1, from_state: 倒在桌上, to_state: 直立, after: grab_back}
+  - {id: press_start, t: [4.9, 5.03], subject: P1, action: 拍键盘, target: O3, after: restand}
+  - {id: timer_start, t: [5.1, 5.13], subject: O3, action: 计时开始, from_state: 绿色按钮 00:00.00, to_state: 红色按钮计时中, after: press_start}
+  - {id: grab_knife, t: [5.1, 5.23], subject: P1, action: 抓起刀, target: O2, after: press_start}
+  - {id: cut_1, t: [5.23, 5.33], subject: P1, action: 切黄瓜, target: O1, direction: 画面右向左, from_state: 整根, to_state: 两段, after: grab_knife}
+  - {id: cut_2, t: [5.47, 5.5], subject: P1, action: 切黄瓜, target: O1, direction: 画面左向右, from_state: 两段, to_state: 三段, after: cut_1}
+  - {id: pieces_land, t: [5.53, 5.67], subject: O1, action: 三段落桌, from_state: 空中分离, to_state: 落在桌上, after: cut_2}
+  - {id: press_stop, t: [5.7, 5.83], subject: P1, action: 拍键盘, target: O3, after: cut_2}
+  - {id: timer_stop, t: [5.93, 5.96], subject: O3, action: 计时停止, from_state: 红色按钮计时中, to_state: 绿色按钮 00:00.79, after: press_stop}
+  - {id: pose, t: [5.97, 6.6], subject: P1, action: 双手竖拇指指向镜头, after: press_stop}
+  - {id: replay_press_start, t: [8.4, 9.0], subject: P1, action: 拍键盘, target: O3}
+  - {id: replay_timer_start, t: [9.13, 9.17], subject: O3, action: 计时开始, from_state: 绿色按钮 00:00.00, to_state: 红色按钮计时中, after: replay_press_start}
+  - {id: replay_grab_knife, t: [9.2, 9.73], subject: P1, action: 抓起刀, target: O2, after: replay_press_start}
+  - {id: replay_cut_1, t: [9.73, 10.07], subject: P1, action: 切黄瓜, target: O1, direction: 画面右向左, from_state: 整根, to_state: 两段, after: replay_grab_knife}
+  - {id: replay_cut_2, t: [10.63, 10.73], subject: P1, action: 切黄瓜, target: O1, direction: 画面左向右, from_state: 两段, to_state: 三段, after: replay_cut_1}
+  - {id: replay_pieces_land, t: [10.73, 11.47], subject: O1, action: 三段落桌, from_state: 空中分离, to_state: 落在桌上, after: replay_cut_2}
+  - {id: replay_press_stop, t: [11.5, 12.1], subject: P1, action: 拍键盘, target: O3, after: replay_cut_2}
+  - {id: replay_timer_stop, t: [12.4, 12.43], subject: O3, action: 计时停止, from_state: 红色按钮计时中, to_state: 绿色按钮 00:00.79, after: replay_press_stop}
+  - {id: replay_pose, t: [12.43, 14.7], subject: P1, action: 双手竖拇指指向镜头, after: replay_press_stop}
+texts:
+  - {t: [0, 15.43], type: label, cell: 6, text: CODEMTC + CODEMTCSPEED, added: false, style: 蓝灰色大写粗体, animation: static}
+  - {t: [0, 5.1], type: label, cell: 6, text: '00:00.00', added: false, style: 灰蓝色数码管数字 白底, animation: static}
+  - {t: [5.93, 8.03], type: label, cell: 6, text: '00:00.79', added: false, style: 灰蓝色数码管数字 白底, animation: static}
+  - {t: [8.03, 9.17], type: label, cell: 6, text: '00:00.00', added: false, style: 灰蓝色数码管数字 白底, animation: static}
+  - {t: [12.4, 15.43], type: label, cell: 6, text: '00:00.79', added: false, style: 灰蓝色数码管数字 白底, animation: static}
+  - {t: [0, 15.43], type: label, cell: 6, text: OMEN, added: false, style: 电脑屏幕下边框标识 小字, animation: static}
+lines: []
+voices: {}
+music: {present: false}
+sfx: [0.4, 2.55, 2.72, 2.9, 5.05, 5.18, 5.35, 5.49, 5.63, 5.84, 9.0, 9.47, 10.17, 10.76, 11.28, 12.16]
+sync_events:
+  - {audio_t: 2.55, visual_t: 2.5, audio_event: sfx, visual_event: action}
+  - {audio_t: 5.05, visual_t: 5.03, audio_event: sfx, visual_event: action}
+  - {audio_t: 5.35, visual_t: 5.3, audio_event: sfx, visual_event: action}
+  - {audio_t: 5.49, visual_t: 5.47, audio_event: sfx, visual_event: action}
+  - {audio_t: 5.63, visual_t: 5.6, audio_event: sfx, visual_event: action}
+  - {audio_t: 5.84, visual_t: 5.83, audio_event: sfx, visual_event: action}
+  - {audio_t: 9.0, visual_t: 8.87, audio_event: sfx, visual_event: action}
+  - {audio_t: 10.17, visual_t: 10.03, audio_event: sfx, visual_event: action}
+  - {audio_t: 10.76, visual_t: 10.63, audio_event: sfx, visual_event: action}
+  - {audio_t: 12.16, visual_t: 12.07, audio_event: sfx, visual_event: action}

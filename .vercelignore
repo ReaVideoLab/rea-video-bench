@@ -1,0 +1,14 @@
+.git/
+.venv/
+.ruff_cache/
+.env*
+media
+out
+candidates
+evals/
+local-replays/
+dist/
+**/__pycache__/
+**/node_modules/
+dataset/
+manifests/archive/

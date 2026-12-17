@@ -1,0 +1,114 @@
+spec: "0.10"
+fps: 30
+cuts:
+  - {t: 8.03, type: hard}
+speed:
+  - {t: [8.03, 15.433], type: slow}
+narrative:
+  segments:
+    - {t: [0, 2.43], role: context}
+    - {t: [2.43, 4.83], role: turn}
+    - {t: [4.83, 8.03], role: payoff}
+    - {t: [8.03, 15.433], role: info}
+  points:
+    - 男子用电脑计时器给自己切黄瓜计时
+    - 第一次立起的黄瓜松手后倒下
+    - 黄瓜倒下后男子重新把它立稳
+    - 男子拍键盘启动计时后抓刀两刀把黄瓜切成三段
+    - 男子放下刀再拍键盘停表
+    - 计时器停在 00:00.79
+    - 后半段是同一过程的慢动作回放
+cast:
+  - id: S1
+    kind: person
+    shots: [1, 2]
+    points: [中长深色微卷偏分头发, 留小胡子, 浅米灰色高领毛衣]
+  - id: O1
+    kind: prop
+    shots: [1, 2]
+    points: [整根绿色黄瓜, 被切成一长两短三段, 切面浅绿色]
+  - id: O2
+    kind: prop
+    shots: [1, 2]
+    points: [红色刀柄, 细长银色刀身]
+  - id: O3
+    kind: prop
+    shots: [1, 2]
+    points: [深色笔记本电脑, 屏幕白底显示计时器, 下方垫着带彩色灯圈的底座]
+relations:
+  - {subject: S1, target: O1, relation: 切开}
+  - {subject: S1, target: O2, relation: 使用}
+  - {subject: S1, target: O3, relation: 操作计时}
+shots:
+  - t: [0, 8.03]
+    production: &prod
+      source: own
+      generation: live_action
+      representation: realistic
+      motion: continuous
+      processing: []
+      composition: []
+      real_material: present
+    shot_size: MCU
+    camera: [static]
+    style: &style {look: photoreal, grade: natural, light: [soft, neutral], composition: asymmetric}
+    points:
+      - 男子坐在画面左侧
+      - 笔记本电脑在画面右侧
+      - 黄瓜和刀在画面中下部的浅灰色桌面上
+      - 背景是黑墙和缠着白花的白色拱形格窗
+  - t: [8.03, 15.433]
+    production: *prod
+    shot_size: MCU
+    camera: [static]
+    style: *style
+    points:
+      - 与镜头 1 同一机位同一取景
+      - 画面是镜头 1 切黄瓜过程的慢放
+      - 三段黄瓜最后散落在桌面前景
+      - 红柄刀横放在黄瓜段后方
+events:
+  - {id: stand_up, t: [0.43, 1.07], subject: S1, action: 扶起黄瓜立在桌上, target: O1, from_state: 横放, to_state: 直立}
+  - {id: fall, t: [2.43, 2.97], subject: O1, action: 倒下, direction: 朝镜头方向, from_state: 直立, to_state: 倒在桌上, after: stand_up}
+  - {id: restand, t: [2.97, 3.6], subject: S1, action: 重新立起黄瓜, target: O1, from_state: 倒在桌上, to_state: 直立, after: fall}
+  - {id: press_start, t: [4.83, 5.1], subject: S1, action: 拍键盘, target: O3, direction: 向画面右侧, after: restand}
+  - {id: timer_start, t: [5.1, 5.13], subject: O3, action: 计时开始, from_state: 绿色按钮 00:00.00, to_state: 红色按钮计时中, after: press_start}
+  - {id: grab_knife, t: [5.13, 5.27], subject: S1, action: 抓起刀, target: O2, after: press_start}
+  - {id: cut_1, t: [5.27, 5.33], subject: S1, action: 切黄瓜, target: O1, direction: 画面右向左, from_state: 整根, to_state: 两段, after: grab_knife}
+  - {id: cut_2, t: [5.37, 5.53], subject: S1, action: 切黄瓜, target: O1, direction: 画面左向右, from_state: 两段, to_state: 三段, after: cut_1}
+  - {id: pieces_land, t: [5.53, 5.67], subject: O1, action: 三段落桌, from_state: 空中分离, to_state: 落在桌上, after: cut_2}
+  - {id: press_stop, t: [5.67, 5.93], subject: S1, action: 拍键盘, target: O3, direction: 向画面右侧, after: cut_2}
+  - {id: timer_stop, t: [5.93, 5.97], subject: O3, action: 计时停止, from_state: 红色按钮计时中, to_state: 绿色按钮 00:00.79, after: press_stop}
+  - {id: pose, t: [5.97, 6.43], subject: S1, action: 双手竖拇指指向镜头, after: press_stop}
+  - {id: replay_press_start, t: [8.03, 9.2], subject: S1, action: 拍键盘, target: O3, direction: 向画面右侧}
+  - {id: replay_timer_start, t: [9.33, 9.37], subject: O3, action: 计时开始, from_state: 绿色按钮 00:00.00, to_state: 红色按钮计时中, after: replay_press_start}
+  - {id: replay_grab_knife, t: [9.37, 9.8], subject: S1, action: 抓起刀, target: O2, after: replay_press_start}
+  - {id: replay_cut_1, t: [9.83, 10.1], subject: S1, action: 切黄瓜, target: O1, direction: 画面右向左, from_state: 整根, to_state: 两段, after: replay_grab_knife}
+  - {id: replay_cut_2, t: [10.6, 10.87], subject: S1, action: 切黄瓜, target: O1, direction: 画面左向右, from_state: 两段, to_state: 三段, after: replay_cut_1}
+  - {id: replay_pieces_land, t: [10.87, 11.47], subject: O1, action: 三段落桌, from_state: 空中分离, to_state: 落在桌上, after: replay_cut_2}
+  - {id: replay_press_stop, t: [11.5, 12.33], subject: S1, action: 拍键盘, target: O3, direction: 向画面右侧, after: replay_cut_2}
+  - {id: replay_timer_stop, t: [12.53, 12.57], subject: O3, action: 计时停止, from_state: 红色按钮计时中, to_state: 绿色按钮 00:00.79, after: replay_press_stop}
+  - {id: replay_pose, t: [12.57, 15.433], subject: S1, action: 双手竖拇指指向镜头, after: replay_press_stop}
+texts:
+  - {t: [0, 15.433], type: label, cell: 6, text: CODEMTC + CODEMTCSPEED, added: false, style: 灰黑色无衬线大写粗体 白底, animation: static}
+  - {t: [0, 5.1], type: label, cell: 6, text: '00:00.00', added: false, style: 灰蓝色数码管数字 白底, animation: static}
+  - {t: [5.97, 8.0], type: label, cell: 6, text: '00:00.79', added: false, style: 灰蓝色数码管数字 白底, animation: static}
+  - {t: [8.03, 9.33], type: label, cell: 6, text: '00:00.00', added: false, style: 灰蓝色数码管数字 白底, animation: static}
+  - {t: [12.57, 15.433], type: label, cell: 6, text: '00:00.79', added: false, style: 灰蓝色数码管数字 白底, animation: static}
+  - {t: [0, 15.433], type: label, cell: 6, text: OMEN, added: false, style: 屏幕下边框上的浅灰小字, animation: static}
+lines: []
+voices: {}
+music: {present: false}
+sfx: [0.38, 1.02, 2.55, 2.73, 2.94, 5.11, 5.2, 5.3, 5.56, 5.65, 5.8, 8.99, 9.46, 10.17, 10.76, 11.25, 12.17]
+sync_events:
+  - {audio_t: 1.02, visual_t: 1.0, audio_event: sfx, visual_event: action}
+  - {audio_t: 2.55, visual_t: 2.53, audio_event: sfx, visual_event: action}
+  - {audio_t: 5.11, visual_t: 5.03, audio_event: sfx, visual_event: action}
+  - {audio_t: 5.3, visual_t: 5.27, audio_event: sfx, visual_event: action}
+  - {audio_t: 5.56, visual_t: 5.47, audio_event: sfx, visual_event: action}
+  - {audio_t: 5.65, visual_t: 5.57, audio_event: sfx, visual_event: action}
+  - {audio_t: 5.8, visual_t: 5.83, audio_event: sfx, visual_event: action}
+  - {audio_t: 8.99, visual_t: 8.97, audio_event: sfx, visual_event: action}
+  - {audio_t: 10.17, visual_t: 9.97, audio_event: sfx, visual_event: action}
+  - {audio_t: 10.76, visual_t: 10.6, audio_event: sfx, visual_event: action}
+  - {audio_t: 12.17, visual_t: 12.17, audio_event: sfx, visual_event: action}

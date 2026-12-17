@@ -1,0 +1,22 @@
+{
+  "剪辑": "Editing", "制作": "Production", "叙事": "Story", "主体": "Subjects",
+  "摄影": "Camera", "动作": "Actions", "包装": "Graphics", "声音": "Audio", "视听同步": "AV sync",
+  "实拍": "Live action", "AI 生成": "AI generated", "实拍和 AI 混合": "Live + AI",
+  "动画和渲染": "Animation", "二次剪辑": "Re-edits",
+  "硬切": "Hard cut", "写实": "Realistic", "连续运动": "Continuous motion", "抠像": "Keying",
+  "叠加": "Overlay", "引入": "Opening", "背景": "Setup", "行动引导": "Call to action", "信息展开": "Development",
+  "揭晓": "Reveal", "个主体": "subjects", "中景": "Medium shot", "固定": "Static", "居中": "Centered",
+  "自然": "Natural", "变焦": "Zoom", "全身": "Full shot", "非对称": "Asymmetric", "近景": "Close shot",
+  "标题": "Title", "贴纸": "Sticker", "画中画": "Picture in picture", "语音": "Speech", "音效": "Sound effect",
+  "文字": "Text", "切镜": "Cut", "运镜": "Camera move", "其他": "Other", "未知": "Unknown",
+  "特写": "Close-up", "中近景": "Medium close-up", "音乐变化": "Music change", "叠化": "Dissolve",
+  "淡变": "Fade", "遮挡": "Occlusion", "暖调": "Warm", "标签": "Label", "落拍": "Downbeat",
+  "节拍": "Beat", "快放": "Speed up", "遮罩": "Mask", "慢放": "Slow motion", "推镜": "Push in",
+  "拉镜": "Pull out", "字幕": "Captions", "全屏": "Full screen", "手持": "Handheld", "三分法": "Rule of thirds",
+  "冷调": "Cool", "横移": "Truck", "三维动画": "3D animation", "定帧": "Freeze frame", "环绕": "Orbit",
+  "远景": "Wide shot", "鲜艳": "Vivid", "光变": "Lighting change", "转折": "Turning point", "对称": "Symmetric",
+  "升降": "Vertical move", "低饱和": "Desaturated", "跟拍": "Tracking", "横摇": "Pan",
+  "大远景": "Extreme wide shot", "擦除": "Wipe", "图形": "Graphic", "分屏": "Split screen",
+  "甩镜": "Whip pan", "转形": "Morph", "模板": "Template", "数字人": "Avatar",
+  "静图运动": "Animated still", "单色": "Monochrome", "二维动画": "2D animation", "逐帧": "Frame by frame", "口型": "Lip movement"
+}

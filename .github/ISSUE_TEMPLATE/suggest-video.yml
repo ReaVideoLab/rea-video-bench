@@ -1,0 +1,31 @@
+name: Suggest a video or type / 推荐视频或新类型
+description: Add a test case or a kind of video the benchmark does not cover yet / 补充测试案例，或者还没覆盖的视频类型
+title: "[Video] "
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Public link / 公开链接
+      description: Link to the original post. Please do not upload the file. / 贴原作品链接，不用上传视频文件
+    validations:
+      required: true
+  - type: input
+    id: type
+    attributes:
+      label: Type / 类型
+      description: How it was made. New types are welcome. / 怎么做出来的，可以是清单里没有的新类型
+      placeholder: lyric video / 歌词视频
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What makes it a good test / 难点在哪
+      description: What might a model get wrong? Add timestamps if you can. / 模型可能在哪里看错，最好写上时间点
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: How do you know how it was made / 制作方式的依据
+      description: Optional. A creator's post, a making-of video or project files. / 选填，比如作者说明、幕后花絮、工程文件

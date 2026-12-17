@@ -1,0 +1,15 @@
+media
+candidates
+out
+__pycache__/
+*.pyc
+.env
+.DS_Store
+.venv/
+evals
+/local-replays/
+/dist/
+.vercel/
+.env.*
+/dataset/
+/manifests/archive/

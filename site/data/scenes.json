@@ -1,0 +1,94 @@
+{
+  "ai_single_shot_mv": {
+    "cues":{"zh":["对齐云层","看人物轮廓"],"en":["Trace the clouds","Check the figures"]},
+    "dim":"edit", "window":[11.4,15.6], "at":13.77, "frames":[13.7333,13.7667],
+    "zh":["画面突然变亮，","真的切镜了吗？","对照相邻两帧，云层和人物的位置都接得上。合成标答把这次变化记作调色，GPT 和 Opus 却在这里切了一刀。","同一镜头","硬切","慢放，无切镜","硬切"],
+    "en":["A hard cut","or a color shift?","The clouds and the figure stay in place as the image brightens. The reference treats this as a color change. GPT and Opus both mark a cut.","Same shot","Hard cut","Slow motion, no cut","Hard cut"]
+  },
+  "ai_motion_transfer_cat": {
+    "cues":{"zh":["全身舞步","举爪近景"],"en":["Full body","Paw close-up"]},
+    "dim":"edit", "window":[9,13.6], "at":10.7, "frames":[10.6667,10.7],
+    "zh":["猫爪一抬，","谁多切了几刀？","10.70 秒，猫从全身跳舞切到举爪近景。接着它舒展双臂，Opus 又在 11.03、11.10 和 11.20 秒连续标了三次硬切，合成标答都没有切。","硬切","此处未标切镜","硬切","硬切"],
+    "en":["One paw up.","How many cuts?","The shot jumps closer as the cat raises a paw. As its arms open, Opus marks three more cuts at 11.03, 11.10 and 11.20 seconds. The reference keeps the shot intact.","Hard cut","No cut here","Hard cut","Hard cut"]
+  },
+  "live_transition_outfit": {
+    "cues":{"zh":["听下一拍","列车遮挡"],"en":["Listen for the beat","Train in front"]},
+    "dim":"sync", "window":[2.6,7.4], "at":3.97, "frames":[3.6667,4.1333], "cover":"a",
+    "zh":["剪辑拿满分，","怎么还踩错拍？","打开声音。合成标答里，3.68 秒的重拍比列车入画早 290 毫秒。Opus 找齐了四个转场，却把这记重拍标成普通节拍，只留了 70 毫秒。","重拍 +290 ms","重拍 +270 ms","重拍 +320 ms","节拍 +70 ms"],
+    "en":["Perfect cuts.","Off the beat?","Listen for the downbeat at 3.68 seconds. The train enters 290 ms later in the reference. Opus found all four transitions but called this a regular beat just 70 ms before the train.","Downbeat +290 ms","Downbeat +270 ms","Downbeat +320 ms","Beat +70 ms"]
+  },
+  "anim2d_hair_love": {
+    "cues":{"zh":["手指的位置","发梢的变化"],"en":["Watch the fingers","Follow the hair"]},
+    "dim":"production", "window":[0,4], "at":1.32, "frames":[0.5005,1.6683],
+    "zh":["同样是二维，","头发怎么动？","放慢看手指和发梢。三家都认出二维动画，但只有 Opus 把开场的运动标为逐帧。合成标答用的是连续运动。","连续运动","连续运动","连续运动","逐帧"],
+    "en":["Hand-drawn hair.","How does it move?","Slow down the fingers and the tips of the hair. All three models identify 2D animation. Only Opus labels the opening motion as frame by frame.","Continuous","Continuous","Continuous","Frame by frame"]
+  },
+  "ai_story_skydive_ad": {
+    "cues":{"zh":["切镜前","招牌入画"],"en":["Before the cut","Sign in view"]},
+    "dim":"sync", "window":[43.8,48.4], "at":46.067, "frames":[46.0333,46.0667],
+    "zh":["23 个切点全对，","音乐差了多少？","三家剪辑都是满分。招牌出现前，合成标答把音乐变化标在 45.88 秒，Gemini 提前了 380 毫秒。Opus 的时间更接近，标的却是音效。","音乐变化 +187 ms","音乐变化 +270 ms","音乐变化 +570 ms","音效 +170 ms"],
+    "en":["23 cuts right.","What about sound?","All three ace editing. Before the sign appears, Gemini places the music change 380 ms earlier than the reference. Opus gets closer in time but labels a sound effect.","Music +187 ms","Music +270 ms","Music +570 ms","Effect +170 ms"]
+  },
+  "ai_live_mix_lipstick": {
+    "cues":{"zh":["白猫开口","促销卡出现"],"en":["Cat speaking","Offer appears"]},
+    "dim":"audio", "window":[20.4,25.2], "at":23.3, "frames":[22.8,23.3333], "cover":"a",
+    "zh":["一声「五折」，","还是两声？","听白猫切到促销卡的那一句。GPT 在 23.30 秒把口播拆成两段，Gemini 把它记成一段，Opus 连下一句也算在了一起。","一段语音","分成两段","一段语音","并入下一句"],
+    "en":["“Half price”","once or twice?","Listen as the cat gives way to the offer. GPT splits the phrase at 23.30 seconds. Gemini keeps it together, and Opus groups it with the next line.","One phrase","Split in two","One phrase","Merged with next"]
+  },
+  "stop_motion_guacamole": {
+    "cues":{"zh":["整块骰子","切成小粒"],"en":["Whole dice","Diced pieces"]},
+    "dim":"narrative", "window":[25.5,30], "at":29.8, "frames":[25.625,29.7917],
+    "zh":["棒球变骰子，","谜底揭开了吗？","同一组定格镜头，三家都找齐了八个切点。到最后 0.4 秒，GPT 认为答案已经揭晓，Opus 还在等故事往下讲。","揭晓","揭晓","其他","信息展开"],
+    "en":["Baseball to dice.","Is that the reveal?","Every model found all eight cuts. In the last 0.4 seconds, GPT sees the payoff. Opus still treats the scene as part of the explanation.","Reveal","Reveal","Other","Development"]
+  },
+  "live_ai_dub_vlog": {
+    "cues":{"zh":["画面右缘","手指入画"],"en":["Right edge","Fingers appear"]},
+    "dim":"motion", "window":[20,24], "at":22.08, "frames":[21.92,22.08],
+    "zh":["盯住画面右边。","看见那只手了吗？","手只出现了 0.16 秒。Gemini 记下它从右侧入画的完整区间，Opus 只写了最后 0.04 秒的手部动作，GPT 一直在记对镜说话。","右缘入画 160 ms","只标了说话","右缘入画 160 ms","手部动作 40 ms"],
+    "en":["Watch the edge.","Catch that hand?","A hand enters from the right for just 160 ms. Gemini captures the full interval. Opus marks only the final 40 ms, while GPT tracks the speaker alone.","Hand enters, 160 ms","Speech only","Hand enters, 160 ms","Hand moves, 40 ms"]
+  },
+  "code_render_esfp": {
+    "cues":{"zh":["灯光暗下","舞台亮起"],"en":["Lights down","Stage lights up"]},
+    "dim":"edit", "window":[5.4,10], "at":7.4, "frames":[7.3333,7.9333],
+    "zh":["舞台亮起来，","镜头换了吗？","拖把成了话筒，客厅亮起舞台灯。合成标答把闪白当成灯光效果。GPT 和 Opus 在这里标了转场，Gemini 只在片尾标了淡变。","无切镜","转场","此处未标切镜","转场"],
+    "en":["Lights up.","Did the shot cut?","A mop becomes a microphone as the room lights up. The reference treats the flash as lighting. GPT and Opus mark a transition here. Gemini marks only a fade at the end.","No cut","Transition","No cut here","Transition"]
+  },
+  "mixed_ai_tool_tutorial": {
+    "cues":{"zh":["点加号","相册展开"],"en":["Tap plus","Photos open"]},
+    "dim":"motion", "window":[11.9,16.7], "at":14.9, "frames":[12.9,15.2],
+    "zh":["先点加号，","还是先打开相册？","合成标答里，两次点击相隔 2.3 秒。Gemini 给两个操作标了完全相同的起止时间。照着这份时间表做教程，就看不出先后。","相册 14.60 s","相册 14.90 s","两步同时标注","相册 13.60 s"],
+    "en":["Tap plus","or open Photos?","The reference puts 2.3 seconds between the two taps. Gemini assigns both the same start and end times, so a viewer following that timeline cannot tell which comes first.","Photos at 14.60 s","Photos at 14.90 s","Both steps at once","Photos at 13.60 s"]
+  },
+  "avatar_heygen": {
+    "cues":{"zh":["人声起点前","数字上屏"],"en":["Before the cue","81% appears"]},
+    "dim":"sync", "window":[10,14.6], "at":12.04, "frames":[11.96,12.52],
+    "zh":["数字和人声，","谁先到？","看屏幕中央的百分比。以 25 帧每秒播放，合成标答里数字比人声晚一帧。GPT 留了两帧，Gemini 把它们放在同一刻。","语音 +40 ms","语音 +80 ms","语音 +0 ms","语音 +20 ms"],
+    "en":["Voice or number,","which comes first?","Watch the percentage appear. At 25 fps the reference places it one frame after the voice. GPT leaves two frames. Gemini puts them at exactly the same time.","Speech +40 ms","Speech +80 ms","Speech +0 ms","Speech +20 ms"]
+  },
+  "cg3d_gear_sim": {
+    "cues":{"zh":["看顶端文字","看下落物体"],"en":["Read the text","Track the drop"]},
+    "dim":"production", "window":[0,4.6], "at":1.4, "frames":[0.3667,1.4],
+    "zh":["齿轮在转，","上面的字呢？","金色物体不断下落，顶部的字却留在原位。三家都认出了三维动画，只有 Gemini 在这段没有标出叠加层。","三维 + 叠加","三维 + 叠加","仅标三维","三维 + 叠加"],
+    "en":["Gears in motion.","What stays still?","Follow the falling object, then look at the text above it. All three models recognize the 3D animation. Only Gemini leaves the overlay unmarked in this shot.","3D + overlay","3D + overlay","3D only","3D + overlay"]
+  },
+  "live_edit_unboxing": {
+    "cues":{"zh":["听开场人声","核对标题"],"en":["Opening voice","Check the title"]},
+    "dim":"sync", "window":[0,4.4], "at":0.07, "frames":[0,0.8667],
+    "zh":["开箱第一声，","是人声还是音效？","开头的文字跟着什么声音出现？合成标答和 Opus 都把它与第一句人声对齐。Gemini 则把文字配给了 0.20 秒处的音效。","语音 +0 ms","语音 +70 ms","音效 +0 ms","语音 +0 ms"],
+    "en":["Opening sound.","Voice or effect?","What brings the title on screen? The reference and Opus pair it with the opening voice. Gemini links it to a sound effect 0.20 seconds into the clip.","Speech +0 ms","Speech +70 ms","Effect +0 ms","Speech +0 ms"]
+  },
+  "film_fan_edit_joker": {
+    "cues":{"zh":["前一句字幕","下一句字幕"],"en":["First caption","Next caption"]},
+    "dim":"sync", "window":[0,4.4], "at":1.67, "frames":[1.5333,1.7],
+    "zh":["总分差不到一分，","字幕却没对齐？","第一处字幕卡点，GPT 把声音放在文字前 120 毫秒，Gemini 让两者同时出现。Opus 在这段没有标出对应的同步事件。","语音 +70 ms","语音 +120 ms","语音 +0 ms","此处未标注"],
+    "en":["One point apart.","Subtitles in sync?","Less than a point separates the overall scores. Here GPT puts speech 120 ms before the text, Gemini aligns them exactly, and Opus marks no sync event in this excerpt.","Speech +70 ms","Speech +120 ms","Speech +0 ms","No event here"]
+  },
+  "still_motion_comic_tts": {
+    "cues":{"zh":["看上一格","字幕变化"],"en":["Earlier panel","Caption change"]},
+    "dim":"sync", "window":[2,6.8], "at":4.467, "frames":[4.3667,4.5],
+    "zh":["翻到下一格，","旁白跟上了吗？","三家都找到了全片的 11 个切点。看这句字幕，合成标答和 GPT 都让人声早到 17 毫秒，Gemini 记为同时，Opus 留了 80 毫秒。","语音 +17 ms","语音 +17 ms","语音 +0 ms","语音 +80 ms"],
+    "en":["The panel turns.","Does the voice fit?","All three found the 11 cuts. For this caption, the reference and GPT put speech 17 ms ahead. Gemini aligns the two, while Opus leaves an 80 ms gap.","Speech +17 ms","Speech +17 ms","Speech +0 ms","Speech +80 ms"]
+  },
+  "live_replay_cucumber": {"cues": {"zh": ["数刀口", "看计时器"], "en": ["Count the slices", "Watch the timer"]}, "dim": "motion", "window": [4.0, 8.0], "at": 5.43, "frames": [5.3333, 5.5], "zh": ["两刀只隔 0.16 秒，", "谁数对了？", "第一刀从 5.27 秒开始，第二刀从 5.43 秒开始，刀已经从另一边挥回来。三家都数出两刀，起刀时间最多差 0.06 秒。", "两刀，5.27 和 5.43 秒", "两刀，5.27 和 5.43 秒", "两刀，5.27 和 5.37 秒", "两刀，5.23 和 5.47 秒"], "en": ["Two slices,", "0.16 s apart", "The first slice starts at 5.27 s and the second at 5.43 s, as the knife swings back the other way. All three count two, with start times at most 0.06 s off.", "Two, at 5.27 and 5.43 s", "Two, at 5.27 and 5.43 s", "Two, at 5.27 and 5.37 s", "Two, at 5.23 and 5.47 s"]},
+  "live_hidden_cut_mirror": {"cues": {"zh": ["镜中人伸手", "整个人进镜子"], "en": ["A hand from the mirror", "Through the frame"]}, "dim": "motion", "window": [8.2, 12.6], "at": 9.3, "frames": [9.3, 11.3], "zh": ["人爬进了镜子，", "谁漏了那只手？", "镜中人先伸手和主角相握，主角再蹬上台面钻进镜框。Opus 写了爬进镜子，没写两人相握。", "8.90 秒相握", "8.77 秒相握", "8.80 秒相握", "没写相握"], "en": ["Into the mirror.", "Who missed the hand?", "The man in the mirror clasps hands with the lead, who then climbs over the counter and through the frame. Opus describes the climb but not the clasp.", "Clasp at 8.90 s", "Clasp at 8.77 s", "Clasp at 8.80 s", "No clasp noted"]}
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>原片对照 · rea-video-bench</title>
+<style>
+*{box-sizing:border-box}body{background:#0a1019;color:#f4f4f0;margin:auto;max-width:1320px;padding:22px;font:16px system-ui}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}strong{color:#bef264;font-size:22px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:24px;margin-top:20px}
+video{width:100%;max-height:81vh;background:#101823;aspect-ratio:1;display:block;border-radius:15px}
+nav{max-height:81vh;overflow:auto}button{border:0;background:#172230;color:inherit;padding:12px 15px;border-radius:9px;cursor:pointer;font:inherit}
+nav button{width:100%;text-align:left;margin-bottom:6px}button:hover{background:#283950}button[aria-current=true]{color:#101823;background:#bef264}
+footer{margin-top:16px}small{color:#b6c0cc;line-height:1.7}h2{margin:0;font-size:20px}
+@media(max-width:800px){body{padding:12px}main{grid-template-columns:1fr;gap:12px}nav{max-height:none}}
+</style>
+<header><strong>rea-video-bench</strong><small>原片对照　/　原速保留原声，慢放静音　·　仅供本地评测</small></header>
+<main>
+<section>
+<video controls playsinline preload="metadata"></video>
+<footer><h2></h2><button id="next">下一条 →</button></footer>
+<div id="chapters" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px"></div>
+<p><small>亮框表示当前画面落在该行标注的动作区间内。缩略图取自各行标注时间附近的原片帧。合成标答尚未人工复核，未匹配也可能源于主体或动作表述差异。</small></p>
+</section>
+<nav aria-label="选择视频"></nav>
+</main>
+<script>
+const clips = /*CLIPS*/[];
+const player = document.querySelector('video'), nav = document.querySelector('nav');
+let index = 0;
+function select(i,play=true){
+  index=i;
+  const [id,title,chapters]=clips[i];
+  const jumps=document.querySelector('#chapters');
+  jumps.replaceChildren();
+  chapters.forEach(([action,time],j)=>{
+    const button=document.createElement('button');
+    button.textContent=(j+1)+' · '+action;
+    button.onclick=()=>{player.currentTime=time+0.06;player.play().catch(()=>{})};
+    jumps.append(button);
+  });
+  player.src=id+'.mp4';
+  document.querySelector('h2').textContent=title;
+  [...nav.children].forEach((b,j)=>b.setAttribute('aria-current',j===i));
+  if(play)player.play().catch(()=>{});
+}
+clips.forEach(([id,title],i)=>{
+  const b=document.createElement('button');
+  b.textContent=String(i+1).padStart(2,'0')+'　'+title;
+  b.onclick=()=>select(i);
+  nav.append(b);
+});
+document.querySelector('#next').onclick=()=>select((index+1)%clips.length);
+player.onended=()=>{if(index+1<clips.length)select(index+1)};
+select(Math.max(0,clips.findIndex(([id])=>id==='live_transition_outfit')),false);
+</script>
+</html>

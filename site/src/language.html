@@ -1,0 +1,69 @@
+<label class="language">
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
+  <select id="language" aria-label="Language / 语言" autocomplete="off">
+    <option lang="en" value="index.html">English</option>
+    <option lang="zh-CN" value="zh.html">简体中文</option>
+  </select>
+</label>
+<a class="repoLink" href="https://github.com/videomd/rea-video-bench" target="_blank" rel="noopener noreferrer" aria-label="GitHub · videomd/rea-video-bench">
+  <svg aria-hidden="true" viewBox="0 0 16 16" width="19" height="19" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.02 8.02 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+  GitHub <span aria-hidden="true">↗</span>
+</a>
+<style>
+.language{display:flex;align-items:center;gap:5px;color:#40526c;margin-left:auto}
+.language select{padding:5px 0;border:0;font:inherit;font-size:14px;cursor:pointer;color:inherit;background:transparent}
+:lang(en) .headline{flex-wrap:wrap;gap:9px}
+:lang(en) .headline h1{font-size:clamp(24px,2.6vw,33px);letter-spacing:-1.2px}
+:lang(en) .matrix .videoCol a{line-height:1.25;white-space:normal;text-align:left}
+:lang(en) .matrix thead th{font-size:clamp(11px,1.04vw,13px)}
+:lang(en) .heatHead,:lang(en) .title,:lang(en) .title .row{flex-wrap:wrap}
+:lang(en) .title>small,:lang(en) .title>h2,:lang(en) .title h1{white-space:normal}
+:lang(en) .intro h1{letter-spacing:-.8px}
+@media(min-width:1001px){:lang(en) .matrix .videoCol{width:190px}}
+@media(max-width:1000px){
+  :lang(en) .matrix .videoCol a{font-size:11px}
+  :lang(en) .matrix{min-width:865px}
+}
+@media(max-width:800px){
+  :lang(en) .chart{overflow-x:auto}
+  :lang(en) .plot,:lang(en) #numbers table{min-width:620px}
+  :lang(en) .bars button:last-child .xlabel{max-width:none}
+  :lang(en) .matrix thead th{font-size:11px}
+  :lang(en) .heatHead .row{flex-wrap:wrap}
+}
+@media(max-width:760px){
+  .top .logo span{display:none}
+  .top nav{margin-right:auto}
+  .language select{font-size:13px}
+  :lang(en) .matrix{min-width:0}
+  :lang(en) .matrix thead th{overflow-wrap:anywhere}
+  :lang(en) .lane>span{width:70px}
+  :lang(en) .matrix thead th{font-size:clamp(9px,2.55vw,12px)}
+  :lang(en) #modes{overflow:auto}
+  :lang(en) .clipNav{flex-wrap:wrap}
+  :lang(en) #tabs td,:lang(en) #tabs th{font-size:11px;padding-inline:2px}
+}
+@media(max-width:380px){.language svg{display:none}.top nav{gap:8px}}
+</style>
+<script>
+const language = $('#language');
+const stateKey = 'rvb:language-switch';
+try {
+ const saved = JSON.parse(sessionStorage.getItem(stateKey));
+ sessionStorage.removeItem(stateKey);
+ if(saved && saved.page === language.value && saved.hash === location.hash){
+   Object.assign(heatState,saved.heatState);
+   selectedDimension=saved.selectedDimension;
+   numeric=saved.numeric;
+   lastClip=saved.lastClip;
+   cinema.restore(saved.scene);
+ }
+} catch {} // Storage may be disabled for a downloaded copy.
+language.onchange=()=>{
+ const hash=location.hash;
+ const page=language.value;
+ try { sessionStorage.setItem(stateKey,JSON.stringify({page,hash,scene:cinema.current(),heatState,selectedDimension,numeric,lastClip})) } catch {}
+ location.href=page+hash;
+};
+window.addEventListener('pageshow',()=>{language.value=language.querySelector('[selected]').value});
+</script>

@@ -1,0 +1,366 @@
+# 评测集：每种创作方法一条，共 17 条，约 11 分钟。用来比较不同模型拆解视频的能力，规则见 docs/eval.md。
+# truth_source 是制作方式的依据，pending 表示没有作者或发布方的公开说明。逐镜标答不随仓库发布。
+videos:
+- id: live_edit_unboxing
+  tier: wild
+  group: live_edit_unboxing
+  method: live_edit
+  content_type: 开箱
+  truth_source: pending
+  page: TikTok 视频 7704846278068292882
+  file: media/eval/live_edit_unboxing.mp4
+  sha256: 2ada8b2714752de411d6c22459ca4a7a2eca08b4ffb2f37fd61f77aa7fd057da
+  license: link-only
+  redistributable: false
+  attribution: TikTok 西语潮流博主
+  duration: 58.814
+  width: 576
+  height: 1024
+  fps: 30.0
+  tags:
+  - tiktok
+  - jump_cut
+  - sticker
+- id: live_transition_outfit
+  tier: wild
+  group: live_transition_outfit
+  method: live_transition_fx
+  content_type: 变装 / 上身试穿
+  truth_source: pending
+  page: TikTok 视频 7712119272994131213
+  file: media/eval/live_transition_outfit.mp4
+  sha256: 2085a487d41667a4144b65e27fb1f68e6a9dae0b4f9207b3f65a028a2028429c
+  license: link-only
+  redistributable: false
+  attribution: TikTok 时尚博主
+  duration: 17.251
+  width: 720
+  height: 1280
+  fps: 30.0
+  tags:
+  - tiktok
+  - occlusion_transition
+- id: mixed_ai_tool_tutorial
+  tier: wild
+  group: mixed_ai_tool_tutorial
+  method: live_screen_ai_mixed
+  content_type: 口播讲解 / 带货
+  truth_source: pending
+  page: 抖音 AI 带货教程（原链接未记录）
+  file: media/eval/mixed_ai_tool_tutorial.mp4
+  sha256: f9449c5b29696e148dd7e4929404ab77b3d4acf96cbf1a8a8b66b5002d62605b
+  license: link-only
+  redistributable: false
+  attribution: 抖音博主
+  duration: 57.678
+  width: 1080
+  height: 1920
+  fps: 30.0
+  tags:
+  - douyin
+  - phone_screen
+- id: ai_single_shot_mv
+  tier: wild
+  group: ai_single_shot_mv
+  method: ai_single_shot
+  content_type: 舞蹈和 MV
+  truth_source: creator_statement
+  page: https://www.douyin.com/video/7660038676201639219
+  file: media/eval/ai_single_shot_mv.mp4
+  sha256: 4bcf038a932e2c4c5ea56711c5fbec227d40dd8d91a32a3edd65cd5f3ca3b1cd
+  license: link-only
+  redistributable: false
+  attribution: 抖音《圣母奶龙升天》#aigc
+  duration: 27.422
+  width: 1280
+  height: 720
+  fps: 30.0
+  label: ai_video
+  tags:
+  - douyin
+  - one_take
+  - freeze_frame
+  notes: '作者打了 #aigc。整条 AI 生成；切点和定格段的精确起止在逐镜标答里写。'
+- id: ai_story_skydive_ad
+  tier: wild
+  group: ai_story_skydive_ad
+  method: ai_multi_shot_story
+  content_type: 剧情广告
+  truth_source: pending
+  page: 微信视频号（原链接未记录）
+  file: media/eval/ai_story_skydive_ad.mp4
+  sha256: bf31f5761ea7a861ef47b7ba2184608b0d45f8bed3e16661597968c42a5af79b
+  license: link-only
+  redistributable: false
+  attribution: 贵阳田田牛肉豆米火锅 跳伞广告
+  duration: 53.545
+  width: 1252
+  height: 720
+  fps: 30.0
+  tags:
+  - wechat_channels
+  - dialogue
+- id: ai_live_mix_lipstick
+  tier: wild
+  group: ai_live_mix_lipstick
+  method: ai_live_mix
+  content_type: 带货广告
+  truth_source: pending
+  page: https://www.douyin.com/video/7702931606138326315
+  file: media/eval/ai_live_mix_lipstick.mp4
+  sha256: b77972a89fb1dc5410d2637561950ae2437bfac94940922d288f79fc507969b2
+  license: link-only
+  redistributable: false
+  attribution: 罗娜女神官方旗舰店（抖音）
+  duration: 98.197
+  width: 1080
+  height: 1920
+  fps: 30.0
+  tags:
+  - douyin
+  notes: 开头约 23 s 白猫店员是 AI（图生视频 + 对口型），约 2 s 促销版式卡，其余为真人实拍。
+- id: ai_motion_transfer_cat
+  tier: wild
+  group: ai_motion_transfer_cat
+  method: ai_motion_transfer
+  content_type: 舞蹈和 MV
+  truth_source: pending
+  page: https://www.douyin.com/video/7706564308143120467
+  file: media/eval/ai_motion_transfer_cat.mp4
+  sha256: be640698b7432858dba8b4fa3370684d05d87e2a1510e5a91f5c5a1f55913448
+  license: link-only
+  redistributable: false
+  attribution: 爬爬兔（抖音），2026-11-10
+  duration: 14.267
+  width: 1080
+  height: 1440
+  fps: 30.0
+  tags:
+  - douyin
+  - motion_transfer
+- id: avatar_heygen
+  tier: wild
+  group: avatar_heygen
+  method: avatar
+  content_type: 产品发布
+  truth_source: publisher
+  page: https://www.youtube.com/watch?v=8ZVeOsIFUPg
+  file: media/eval/avatar_heygen.mp4
+  sha256: bcb5b968d322b9d7b5ba095d75d03eb297ddd8cf33bd45c656e7fae4fa950f99
+  license: link-only
+  redistributable: false
+  attribution: HeyGen（@heygen_official），2026-11-17
+  duration: 69.973
+  width: 1920
+  height: 1080
+  fps: 25.0
+  label: avatar
+  tags:
+  - youtube
+  - official
+  notes: 官方发布片：主体是 Avatar 6 生成的数字人；中间有 UI 卡片演示（Expressions、One photo 等），逐镜标答里分开标。
+- id: live_ai_dub_vlog
+  tier: wild
+  group: live_ai_dub_vlog
+  method: live_ai_processed
+  content_type: vlog
+  truth_source: creator_statement
+  page: https://www.bilibili.com/video/BV1k78N6cEKj
+  file: media/eval/live_ai_dub_vlog.mp4
+  sha256: e45a7c1f326f9bf84aac49dde209933bc39012f394e6254eeb2193158e0523a8
+  license: link-only
+  redistributable: false
+  attribution: axealan（B 站），2026-08-20
+  duration: 30.0
+  width: 852
+  height: 480
+  fps: 25.0
+  clip:
+  - 10.0
+  - 40.0
+  label: live_action
+  ai_processed:
+  - lipsync
+  tags:
+  - bilibili
+  - voice_clone
+  - translation
+  notes: 作者说明用 HeyGen 做视频翻译、声音克隆和对口型。截取 10–40 s：航拍开场转自拍口播。
+- id: code_render_esfp
+  tier: wild
+  group: code_render_esfp
+  method: code_render
+  content_type: 剧情（MBTI）
+  truth_source: pending
+  page: https://www.xiaohongshu.com/explore/6af7d221000000002b030895
+  file: media/eval/code_render_esfp.mp4
+  sha256: 1565403ca3ae943afa23f97c4d029e70101a49f2f7e16776904895dfda515618
+  license: link-only
+  redistributable: false
+  attribution: Pain（小红书），2026-11-13
+  duration: 27.818
+  width: 1280
+  height: 720
+  fps: 30.0
+  tags:
+  - xiaohongshu
+  - one_take_virtual_camera
+- id: cg3d_gear_sim
+  tier: wild
+  group: cg3d_gear_sim
+  method: cg_3d
+  content_type: 解压 / 物理模拟
+  truth_source: pending
+  page: https://www.douyin.com/video/7652702150728162431
+  file: media/eval/cg3d_gear_sim.mp4
+  sha256: 1a56f8fe009ffd2741aba0ec56551da3fc3a3a7d94533bf80b4e1f5ba6da8494
+  license: link-only
+  redistributable: false
+  attribution: 物理模拟-3DCG（抖音），2026-06-18
+  duration: 23.986
+  width: 1080
+  height: 1920
+  fps: 30.0
+  tags:
+  - douyin
+  - simulation
+  notes: '账号名和标签写了 #3D动画 #物理模拟，没有直接说明软件。'
+- id: anim2d_hair_love
+  tier: wild
+  group: anim2d_hair_love
+  method: anim_2d
+  content_type: 短片
+  truth_source: creator_statement
+  page: https://www.youtube.com/watch?v=kNw8V_Fkw28
+  file: media/eval/anim2d_hair_love.mp4
+  sha256: 5f3b54734fd26b00323a61de395b48e1c82689e579083e6b9d2df67ef3a2b65e
+  license: link-only
+  redistributable: false
+  attribution: Matthew A. Cherry / Sony Pictures Animation，2019
+  duration: 30.03
+  width: 640
+  height: 360
+  fps: 23.976
+  clip:
+  - 90.0
+  - 120.0
+  label: anim_2d
+  tags:
+  - youtube
+  - oscar
+  notes: 截取 1:30–2:00。
+- id: stop_motion_guacamole
+  tier: wild
+  group: stop_motion_guacamole
+  method: stop_motion
+  content_type: 短片
+  truth_source: creator_statement
+  page: https://www.youtube.com/watch?v=dNJdJIwCF_Y
+  file: media/eval/stop_motion_guacamole.mp4
+  sha256: 853b1d31707facee6233dbe2279bed076a67f9c18e0a846a969e15033a350c61
+  license: link-only
+  redistributable: false
+  attribution: PES（Adam Pesapane），2012
+  duration: 30.0
+  width: 640
+  height: 360
+  fps: 24.0
+  clip:
+  - 6.0
+  - 36.0
+  label: stop_motion
+  tags:
+  - youtube
+  - oscar_nominee
+  notes: 截取 0:06–0:36，跳过片头字卡。实物逐帧拍摄。
+- id: film_fan_edit_joker
+  tier: wild
+  group: film_fan_edit_joker
+  method: film_edit
+  content_type: 影视混剪
+  truth_source: creator_statement
+  page: https://www.bilibili.com/video/BV1Jb411W7dH
+  file: media/eval/film_fan_edit_joker.mp4
+  sha256: c36ab52b0121e64a4831a988ab311227cf6e4455f53f5e0e7497fb53065bbb68
+  license: link-only
+  redistributable: false
+  attribution: 迪亚瓦尔Diaval（B 站），2019-04-04
+  duration: 30.0
+  width: 852
+  height: 480
+  fps: 30.0
+  clip:
+  - 54.0
+  - 84.0
+  label: film_footage
+  film_base: mixed
+  tags:
+  - bilibili
+  - beat_sync
+  notes: 截取 0:54–1:24：动画版和真人版小丑交替，film_base 混合；卡点切点在逐镜标答里写。
+- id: still_motion_comic_tts
+  tier: wild
+  group: still_motion_comic_tts
+  method: still_motion_tts
+  content_type: 漫剧 / 小说推文
+  truth_source: pending
+  page: https://www.bilibili.com/video/BV1usooBQEqA
+  file: media/eval/still_motion_comic_tts.mp4
+  sha256: b8e296c2caa23c8de78d96e221b1cb41ff10542397e5375bcd17dafb9293f7ad
+  license: link-only
+  redistributable: false
+  attribution: 翻跟斗爱好者（B 站），2026-04-25
+  duration: 30.0
+  width: 1280
+  height: 720
+  fps: 30.0
+  clip:
+  - 0.0
+  - 30.0
+  tags:
+  - bilibili
+  - tts
+  - ai_image
+  notes: 画面像 AI 出的漫画图加推拉，配音像 TTS。
+- id: live_replay_cucumber
+  tier: wild
+  group: live_replay_cucumber
+  method: live_speed_replay
+  content_type: 挑战 / 手速
+  truth_source: pending
+  page: https://weixin.qq.com/sph/AtbTG7sw3M
+  file: media/eval/live_replay_cucumber.mp4
+  sha256: 83ef6d676a9d58db809a2cfa418d2831a5f238d9ef3f7770ff2a63eaa667e7ce
+  license: link-only
+  redistributable: false
+  attribution: codemtc（微信视频号），2026-12-11
+  duration: 15.433
+  width: 1080
+  height: 1920
+  fps: 30.0
+  tags:
+  - wechat_channels
+  - repeated_action
+  - slow_motion_replay
+  notes: 固定机位拍快切黄瓜，后半段是同一次动作的慢动作回放。重点看重复动作的次数和起止，以及能不能分清新动作和回放。
+- id: live_hidden_cut_mirror
+  tier: wild
+  group: live_hidden_cut_mirror
+  method: live_hidden_cut
+  content_type: 魔术 / 视觉错觉
+  truth_source: pending
+  page: https://www.tiktok.com/@zachking/video/6766278000783658245
+  file: media/eval/live_hidden_cut_mirror.mp4
+  sha256: b4912f6e8d565adab03956a4cecd5a0d8bcadb7d2b739ca3c827320ce3196e72
+  license: link-only
+  redistributable: false
+  attribution: Zach King（TikTok），2019-12-03
+  duration: 22.633
+  width: 576
+  height: 1024
+  fps: 30.0
+  tags:
+  - tiktok
+  - visual_magic
+  - hidden_cut
+  notes: 看起来一镜到底的剪辑魔术：人爬进镜子，再从柜子里出现。重点看动作链和人物去向；隐藏剪辑点只标画面上能核实的。

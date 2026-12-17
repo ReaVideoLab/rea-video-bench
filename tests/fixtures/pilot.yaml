@@ -1,0 +1,52 @@
+# 合成测试样例，非主集标答
+spec: "0.10"
+id: demo
+truth_version: 1
+annotators: [test_a, test_b]
+agreement: 1
+fps: 25
+cuts: [{t: 2, type: hard}]
+speed: [{t: [2, 3], type: slow}]
+narrative:
+  segments: [{t: [0, 2], role: hook}, {t: [2, 4], role: payoff}]
+  points: [女孩发现纸盒, 盒中有猫, 女孩笑了]
+cast:
+  - {id: girl, kind: person, shots: [1, 2], points: [红衣, 短发]}
+  - {id: cat, kind: animal, shots: [2], points: [白猫, 蓝眼睛]}
+relations: [{subject: girl, target: cat, relation: 主人}]
+shots:
+  - t: [0, 2]
+    production: &prod
+      source: own
+      generation: code_render
+      representation: anim_2d
+      motion: continuous
+      processing: []
+      composition: [overlay]
+      real_material: absent
+      evidence:
+        generation: {level: constructed, ref: 合成测试脚本}
+        source: {level: constructed, ref: 合成测试脚本}
+        processing: {level: constructed, ref: 合成测试脚本}
+        real_material: {level: constructed, ref: 合成测试脚本}
+    shot_size: MS
+    camera: [static]
+    style: &style {look: flat, grade: warm, light: [soft, warm], composition: centered}
+    points: [纸盒位于前景, 客厅背景]
+  - t: [2, 4]
+    production: *prod
+    shot_size: CU
+    camera: [push]
+    style: *style
+    points: [白猫在盒中, 女孩在右侧]
+events:
+  - {id: open_box, t: [1, 2], subject: girl, action: 开盒, from_state: 关闭, to_state: 打开}
+  - {id: smile, t: [2.2, 3.5], subject: girl, action: 微笑, after: open_box}
+texts:
+  - {t: [0, 2], type: title, cell: 1, text: 惊喜, added: true, style: 白色粗体, animation: pop}
+lines: [{t: [2.2, 3], who: girl, text: 你好}]
+voices: {girl: tts}
+music: {present: true, bpm: 120}
+sfx: [1.95]
+sync_events: [{audio_t: 1.95, visual_t: 2, audio_event: sfx, visual_event: cut}]
+constraints: {required_assets: [], continuous: [[0, 2]], lipsync: []}
