@@ -150,7 +150,7 @@ python3 -m venv .venv
 
 欢迎推荐新的测试视频，也欢迎提出新的视频类型。现在每种制作方式只有一条视频，同类型再补一条也有用。歌词视频、鬼畜、纯录屏教程这些类型还没有。
 
-[推荐一条视频 ↗](https://github.com/videomd/rea-video-bench/issues/new?template=suggest-video.yml)，写上公开链接、怎么做出来的、模型可能在哪里看错就行，不用自己写标答。10 到 60 秒的短视频最合适。作者讲过制作过程的话，请一起附上。
+[推荐一条视频 ↗](https://github.com/ReaVideoLab/rea-video-bench/issues/new?template=suggest-video.yml)，写上公开链接、怎么做出来的、模型可能在哪里看错就行，不用自己写标答。10 到 60 秒的短视频最合适。作者讲过制作过程的话，请一起附上。
 
 ## 运行打分器
 
@@ -221,7 +221,7 @@ python3 -m venv .venv
 ```bibtex
 @misc{rea-video-bench,
   title = {ReaVideo Bench: Evaluating How Well Models Explain How a Video Was Made},
-  howpublished = {\url{https://github.com/videomd/rea-video-bench}},
+  howpublished = {\url{https://github.com/ReaVideoLab/rea-video-bench}},
   year = {2026}
 }
 ```
@@ -230,4 +230,4 @@ python3 -m venv .venv
 
 清单和脚本采用 [Apache 2.0 许可证](LICENSE)。项目提供标注和用于点评的短片段，画面与音频的权利归原权利人所有。收录不代表原作者认可本项目。
 
-如发现错误，请[提交 issue](https://github.com/videomd/rea-video-bench/issues)，注明条目 ID、时间点和依据。原作者如希望移除作品，提供条目 ID 或原链接即可。
+如发现错误，请[提交 issue](https://github.com/ReaVideoLab/rea-video-bench/issues)，注明条目 ID、时间点和依据。原作者如希望移除作品，提供条目 ID 或原链接即可。

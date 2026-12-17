@@ -150,7 +150,7 @@ You get a score table in `out/my-test/report.md`, next to the answers, the refer
 
 New test cases and new types of video are welcome. Each production method has only one video so far, so a second example of an existing type helps too. Lyric videos, remix edits and pure screen recordings are among the types still missing.
 
-[Suggest a video ↗](https://github.com/videomd/rea-video-bench/issues/new?template=suggest-video.yml) with a public link, how it was made and what a model might get wrong. You do not need to write a reference. Short clips of 10 to 60 seconds work best. If the creator has explained how it was made, include that.
+[Suggest a video ↗](https://github.com/ReaVideoLab/rea-video-bench/issues/new?template=suggest-video.yml) with a public link, how it was made and what a model might get wrong. You do not need to write a reference. Short clips of 10 to 60 seconds work best. If the creator has explained how it was made, include that.
 
 ## Run the scorer
 
@@ -221,7 +221,7 @@ In Chinese: [protocol](docs/protocol.md) · [scoring specification](docs/eval.md
 ```bibtex
 @misc{rea-video-bench,
   title = {ReaVideo Bench: Evaluating How Well Models Explain How a Video Was Made},
-  howpublished = {\url{https://github.com/videomd/rea-video-bench}},
+  howpublished = {\url{https://github.com/ReaVideoLab/rea-video-bench}},
   year = {2026}
 }
 ```
@@ -230,4 +230,4 @@ In Chinese: [protocol](docs/protocol.md) · [scoring specification](docs/eval.md
 
 The manifests and scripts use the [Apache 2.0 license](LICENSE). We share annotations and short excerpts for commentary. Rights to the footage and audio remain with their owners. Inclusion does not imply endorsement.
 
-For corrections, [open an issue](https://github.com/videomd/rea-video-bench/issues) with the clip ID, timestamp and evidence. Creators can request removal by providing the clip ID or source link.
+For corrections, [open an issue](https://github.com/ReaVideoLab/rea-video-bench/issues) with the clip ID, timestamp and evidence. Creators can request removal by providing the clip ID or source link.
